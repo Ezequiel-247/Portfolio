@@ -162,6 +162,75 @@ body.light-mode .badge-en-curso {
   font-weight: 600;
 }
 
+.education-certificate-link {
+  align-self: flex-start;
+  margin-top: 20px;
+  cursor: pointer;
+}
+
+.degree-certificate-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.82);
+}
+
+.degree-certificate-dialog {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 1000px);
+  max-height: 100%;
+  padding: 20px;
+  overflow: auto;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+.degree-certificate-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.degree-certificate-header h2 {
+  color: var(--text-color);
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+}
+
+.degree-certificate-close {
+  flex: 0 0 auto;
+  padding: 9px 16px;
+  color: var(--accent-color);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  background: transparent;
+  border: 1px solid var(--accent-color);
+  border-radius: 9999px;
+  cursor: pointer;
+}
+
+.degree-certificate-close:hover,
+.degree-certificate-close:focus-visible {
+  color: var(--bg-color);
+  background: var(--accent-color);
+}
+
+.degree-certificate-image {
+  width: 100%;
+  max-height: calc(100vh - 130px);
+  object-fit: contain;
+  background: #ffffff;
+}
+
 .certificates-section {
   margin-top: 64px;
 }
@@ -223,6 +292,7 @@ body.light-mode .badge-en-curso {
 }
 
 .certificate-link {
+  background: transparent;
   border: 1px solid var(--accent-color);
   border-radius: 9999px;
   color: var(--accent-color);
@@ -232,6 +302,7 @@ body.light-mode .badge-en-curso {
   padding: 9px 16px;
   text-decoration: none;
   transition: background-color 0.2s, color 0.2s;
+  cursor: pointer;
 }
 
 .certificate-link:hover,
@@ -252,6 +323,8 @@ body.light-mode .certificate-link:focus-visible {
   display: block;
   overflow: hidden;
   width: 100%;
+  padding: 0;
+  cursor: pointer;
 }
 
 .certificate-preview img {
@@ -263,5 +336,18 @@ body.light-mode .certificate-link:focus-visible {
   .certificate-card {
     grid-template-columns: minmax(0, 1fr);
     padding: 22px;
+  }
+
+  .degree-certificate-overlay {
+    padding: 10px;
+  }
+
+  .degree-certificate-dialog {
+    padding: 14px;
+  }
+
+  .degree-certificate-header {
+    align-items: flex-start;
+    flex-direction: column;
   }
 }

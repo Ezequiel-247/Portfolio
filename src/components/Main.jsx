@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import perfilImg from '../img/Perfil_1.webp';
 import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
@@ -11,10 +12,38 @@ import DescargarCV from './DescargarCV';
 
 const Main = () =>{
     const { language } = useLanguage();
+    const [certificadoSeleccionado, setCertificadoSeleccionado] = useState(null);
+    const certificadoTriggerRef = useRef(null);
+    const certificadoCloseRef = useRef(null);
     
     const textosActuales = textoSobreMi[language];
     const estudiosActuales = estudios[language] || estudios;
     const certificadosActuales = certificados[language] || certificados;
+
+    const abrirCertificado = (event, imagen, titulo) => {
+        certificadoTriggerRef.current = event.currentTarget;
+        setCertificadoSeleccionado({ imagen, titulo });
+    };
+
+    useEffect(() => {
+        if (!certificadoSeleccionado) return undefined;
+
+        const previousOverflow = document.body.style.overflow;
+        const certificadoTrigger = certificadoTriggerRef.current;
+        const closeOnEscape = (event) => {
+            if (event.key === 'Escape') setCertificadoSeleccionado(null);
+        };
+
+        document.body.style.overflow = 'hidden';
+        document.addEventListener('keydown', closeOnEscape);
+        certificadoCloseRef.current?.focus();
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.removeEventListener('keydown', closeOnEscape);
+            certificadoTrigger?.focus();
+        };
+    }, [certificadoSeleccionado]);
 
     return (
         <main className="main-container" id="inicio">
@@ -80,6 +109,20 @@ const Main = () =>{
                                     {estudio.promedio && <span className="estado badge-graduado">{estudio.promedio}</span>}
                                 </div>
                                 <p className="education-card-description">{estudio.descripcion}</p>
+                                {estudio.certificado && (
+                                    <button
+                                        type="button"
+                                        className="certificate-link education-certificate-link"
+                                        aria-haspopup="dialog"
+                                        onClick={(event) => abrirCertificado(
+                                            event,
+                                            estudio.certificado,
+                                            language === 'es' ? 'Constancia de título en trámite' : 'Degree processing certificate'
+                                        )}
+                                    >
+                                        {language === 'es' ? 'Ver constancia de título en trámite' : 'View degree processing certificate'}
+                                    </button>
+                                )}
                             </div>
                         ))}
                     </div>
@@ -97,33 +140,65 @@ const Main = () =>{
                                             <span className="estado">{certificado.duracion}</span>
                                             <span className="estado">{certificado.fecha}</span>
                                         </div>
-                                        <a
+                                        <button
+                                            type="button"
                                             className="certificate-link"
-                                            href={certificado.imagen}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
+                                            aria-haspopup="dialog"
+                                            onClick={(event) => abrirCertificado(event, certificado.imagen, certificado.titulo)}
                                         >
                                             {language === 'es' ? 'Ver certificado' : 'View certificate'}
-                                        </a>
+                                        </button>
                                     </div>
-                                    <a
+                                    <button
+                                        type="button"
                                         className="certificate-preview"
-                                        href={certificado.imagen}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label={language === 'es' ? 'Abrir certificado completo en una nueva pestaña' : 'Open full certificate in a new tab'}
+                                        aria-haspopup="dialog"
+                                        aria-label={language === 'es' ? `Ver certificado completo: ${certificado.titulo}` : `View full certificate: ${certificado.titulo}`}
+                                        onClick={(event) => abrirCertificado(event, certificado.imagen, certificado.titulo)}
                                     >
                                         <img
                                             src={certificado.imagen}
                                             alt={language === 'es' ? `Certificado: ${certificado.titulo}` : `Certificate: ${certificado.titulo}`}
                                             loading="lazy"
                                         />
-                                    </a>
+                                    </button>
                                 </article>
                             ))}
                         </div>
                     </div>
                 </div>
+                {certificadoSeleccionado && (
+                    <div
+                        className="degree-certificate-overlay"
+                        role="dialog"
+                        aria-modal="true"
+                        aria-labelledby="degree-certificate-title"
+                        onClick={(event) => {
+                            if (event.target === event.currentTarget) setCertificadoSeleccionado(null);
+                        }}
+                    >
+                        <div className="degree-certificate-dialog">
+                            <div className="degree-certificate-header">
+                                <h2 id="degree-certificate-title">
+                                    {certificadoSeleccionado.titulo}
+                                </h2>
+                                <button
+                                    ref={certificadoCloseRef}
+                                    type="button"
+                                    className="degree-certificate-close"
+                                    onClick={() => setCertificadoSeleccionado(null)}
+                                >
+                                    {language === 'es' ? 'Volver al portfolio' : 'Back to portfolio'}
+                                </button>
+                            </div>
+                            <img
+                                className="degree-certificate-image"
+                                src={certificadoSeleccionado.imagen}
+                                alt={certificadoSeleccionado.titulo}
+                            />
+                        </div>
+                    </div>
+                )}
             </section>
         </main>
     )

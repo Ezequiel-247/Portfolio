@@ -1,4 +1,5 @@
 import unahurLogo from '../img/Logo_Unahur.jpg';
+import certificadoTitulo from '../img/Certificado.jpg';
 
 export const estudios = {
     es: [
@@ -6,6 +7,7 @@ export const estudios = {
             titulo: "Tecnicatura Universitaria en Programación",
             institucion: "Universidad Nacional de Hurlingham (UNAHUR)",
             logo: unahurLogo,
+            certificado: certificadoTitulo,
             estado: "Graduado",
             promedio: "Promedio: 7.94 | Titulo: En trámite",
             descripcion: "Durante mi formación adquirí sólidos conocimientos en programación, diseño de algoritmos,"+
@@ -28,6 +30,7 @@ export const estudios = {
             titulo: "University Technician in Programming",
             institucion: "Universidad Nacional de Hurlingham (UNAHUR)",
             logo: unahurLogo,
+            certificado: certificadoTitulo,
             estado: "Graduated",
             promedio: "GPA: 7.94 | Degree: In process",
             descripcion: "During my training, I acquired solid knowledge in programming, algorithm design, " +
