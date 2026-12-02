@@ -5,6 +5,7 @@ import intaImg from '../img/INTA.webp';
 import desarrolloAppImg from '../img/Desarrollo_App.webp';
 import pintorMarioImg from '../img/Landing-Mario.png';
 import scrapingAnalyticsImg from '../img/Resumen.png';
+import panelReservasImg from '../img/Panel de reservas.png';
 
 // Íconos de tecnologías: antes se pedían a una CDN externa (jsdelivr/simpleicons) en cada
 // carga de página. Ahora viven en src/img/icons y Vite los empaqueta con el resto del sitio,
@@ -68,14 +69,16 @@ export const iconos = {
     "Supabase / Neon": "database",
     "Swagger": swaggerIcon,
     "Axios": "http",
-    "Cheerio": "data_object"
+    "Cheerio": "data_object",
+    "Django": "dns",
+    "React Query": "sync"
 };
 
 // Claves de "iconos" que en realidad son nombres de Material Symbols, no imágenes.
 // Se usa para decidir <img> vs <span class="material-symbols-outlined"> sin depender
 // de que el valor "empiece con http" (ya no aplica: los logos ahora son imports locales).
 export const iconosMaterialSymbols = new Set([
-    "bolt", "cloud_sync", "hub", "security", "code", "auto_awesome", "cloud", "deployed_code", "database", "description", "http", "data_object"
+    "bolt", "cloud_sync", "hub", "security", "code", "auto_awesome", "cloud", "deployed_code", "database", "description", "http", "data_object", "dns", "sync"
 ]);
 
 export const habilidadesNiveles = {
@@ -469,6 +472,24 @@ export const listaProyectos = {
             demo: "https://pintor-mario.onrender.com"
         },
         {
+            titulo: "Sistema de Gestión de Turnos y Reservas",
+            tipo: "personal",
+            imagen: panelReservasImg,
+            descripcion:
+                "Sistema para que negocios chicos (peluquerías, estética, consultorios) gestionen su agenda " +
+                "y sus clientes reserven turnos desde el celular, sin crear cuenta.\n\n" +
+                "• Backend en Django con PostgreSQL: reglas de disponibilidad por profesional, franjas horarias y descansos.\n" +
+                "• Confirmación por mail con archivo .ics para el calendario y enlace de WhatsApp con el mensaje armado.\n" +
+                "• Panel de administración en React + TypeScript: agenda del día, validación de comprobantes de seña, reportes y exportación a Excel.\n\n" +
+                "Podés probar el panel con el usuario: demo@peluqueria-demo.example.test / contraseña: PeluDemo-2026",
+            tecnologias: {
+                frontend: ["React", "TypeScript", "Tailwind CSS", "React Query"],
+                backend: ["Python", "Django", "PostgreSQL"],
+                herramientas: ["Git", "Render"]
+            },
+            demo: "https://turnos-demo.onrender.com/"
+        },
+        {
             titulo: "BebidasData — Scraping Analytics & Pipeline",
             tipo: "personal",
             imagen: scrapingAnalyticsImg,
@@ -587,6 +608,24 @@ export const listaProyectos = {
                 herramientas: ["Git", "GitHub", "Render"]
             },
             demo: "https://pintor-mario.onrender.com"
+        },
+        {
+            titulo: "Appointment & Booking Management System",
+            tipo: "personal",
+            imagen: panelReservasImg,
+            descripcion:
+                "System that lets small businesses (hair salons, beauty studios, private practices) manage their " +
+                "schedule while customers book appointments from their phone, without creating an account.\n\n" +
+                "• Django backend with PostgreSQL: availability rules per professional, time slots and breaks.\n" +
+                "• Email confirmation with an .ics calendar file and a WhatsApp link with a prefilled message.\n" +
+                "• Admin panel built with React + TypeScript: daily agenda, deposit receipt validation, reports and Excel export.\n\n" +
+                "You can try the admin panel with the user: demo@peluqueria-demo.example.test / password: PeluDemo-2026",
+            tecnologias: {
+                frontend: ["React", "TypeScript", "Tailwind CSS", "React Query"],
+                backend: ["Python", "Django", "PostgreSQL"],
+                herramientas: ["Git", "Render"]
+            },
+            demo: "https://turnos-demo.onrender.com/"
         },
         {
             titulo: "BebidasData — Scraping Analytics & Pipeline",
