@@ -476,8 +476,8 @@ export const listaProyectos = {
             tipo: "personal",
             imagen: panelReservasImg,
             descripcion:
-                "Sistema para que negocios chicos (peluquerías, estética, consultorios) gestionen su agenda " +
-                "y sus clientes reserven turnos desde el celular, sin crear cuenta.\n\n" +
+                "Producto SaaS que desarrollé con el objetivo de comercializarlo a negocios chicos (peluquerías, estética, consultorios): " +
+                "les permite gestionar su agenda y que sus clientes reserven turnos desde el celular, sin crear cuenta.\n\n" +
                 "• Backend en Django con PostgreSQL: reglas de disponibilidad por profesional, franjas horarias y descansos.\n" +
                 "• Confirmación por mail con archivo .ics para el calendario y enlace de WhatsApp con el mensaje armado.\n" +
                 "• Panel de administración en React + TypeScript: agenda del día, validación de comprobantes de seña, reportes y exportación a Excel.\n\n" +
@@ -614,8 +614,8 @@ export const listaProyectos = {
             tipo: "personal",
             imagen: panelReservasImg,
             descripcion:
-                "System that lets small businesses (hair salons, beauty studios, private practices) manage their " +
-                "schedule while customers book appointments from their phone, without creating an account.\n\n" +
+                "SaaS product I built to offer commercially to small businesses (hair salons, beauty studios, private practices): " +
+                "it lets them manage their schedule while customers book appointments from their phone, without creating an account.\n\n" +
                 "• Django backend with PostgreSQL: availability rules per professional, time slots and breaks.\n" +
                 "• Email confirmation with an .ics calendar file and a WhatsApp link with a prefilled message.\n" +
                 "• Admin panel built with React + TypeScript: daily agenda, deposit receipt validation, reports and Excel export.\n\n" +
