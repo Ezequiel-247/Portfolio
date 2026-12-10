@@ -117,22 +117,27 @@ const Contactame = () =>{
 
                 <form className="formulario-contacto" onSubmit={handleSubmit}>
                     {/* --- SEGURIDAD Y CONFIGURACIÓN --- */}
-                    {/* Honeypot: Campo oculto anti-spam. Si un bot lo llena, el formulario se rechaza. */}
-                    <input type="text" name="_gotcha" style={{ display: "none" }} />
+                    {/* Honeypot: campo trampa anti-spam. Se saca de la pantalla en vez de usar
+                        display:none (muchos bots saltean los campos con display:none). Los humanos
+                        no lo ven ni llegan con Tab, y los lectores de pantalla lo ignoran. */}
+                    <div className="campo-trampa" aria-hidden="true">
+                        <label htmlFor="_gotcha">No completar este campo</label>
+                        <input type="text" id="_gotcha" name="_gotcha" tabIndex={-1} autoComplete="off" />
+                    </div>
                     {/* Asunto predefinido para que identifiques rápido el correo */}
                     <input type="hidden" name="_subject" value="Nuevo contacto desde tu Portafolio Web" />
 
                     <div className="campo">
                         <label htmlFor="nombre">{language === 'es' ? 'Nombre' : 'Name'}</label>
-                        <input type="text" id="nombre" name="nombre" required placeholder={language === 'es' ? 'Tu nombre' : 'Your name'} />
+                        <input type="text" id="nombre" name="nombre" required maxLength={100} autoComplete="name" placeholder={language === 'es' ? 'Tu nombre' : 'Your name'} />
                     </div>
                     <div className="campo">
                         <label htmlFor="email">Email</label>
-                        <input type="email" id="email" name="email" required placeholder={language === 'es' ? 'tu@email.com' : 'your@email.com'} />
+                        <input type="email" id="email" name="email" required maxLength={254} autoComplete="email" placeholder={language === 'es' ? 'tu@email.com' : 'your@email.com'} />
                     </div>
                     <div className="campo">
                         <label htmlFor="mensaje">{language === 'es' ? 'Mensaje' : 'Message'}</label>
-                        <textarea id="mensaje" name="mensaje" rows="5" required minLength="10" placeholder={language === 'es' ? 'Escribe tu mensaje aquí...' : 'Write your message here...'}></textarea>
+                        <textarea id="mensaje" name="mensaje" rows="5" required minLength={10} maxLength={3000} placeholder={language === 'es' ? 'Escribe tu mensaje aquí...' : 'Write your message here...'}></textarea>
                     </div>
 
                     {/* Verificación Anti-Robot: Google reCAPTCHA (validado por Formspree del lado del servidor) */}

@@ -426,3 +426,12 @@ body.light-mode .campo textarea {
 .footer-links a:hover {
   color: var(--accent-color);
 }
+/* Honeypot anti-spam: fuera de pantalla pero presente en el DOM (ver Contactame.jsx). */
+.campo-trampa {
+  position: absolute;
+  left: -10000px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -1,4 +1,5 @@
-import certificadoBd from '../img/Certificado_bd.jpg';
+import certificadoBd from '../img/Certificado_bd.webp';
+import certificadoBdThumb from '../img/Certificado_bd_thumb.webp';
 
 export const certificados = {
     es: [
@@ -7,7 +8,8 @@ export const certificados = {
             institucion: 'UTN.BA · Centro de e-Learning',
             duracion: '45 horas',
             fecha: '15 de octubre de 2026',
-            imagen: certificadoBd
+            imagen: certificadoBd,
+            miniatura: certificadoBdThumb
         }
     ],
     en: [
@@ -16,7 +18,8 @@ export const certificados = {
             institucion: 'UTN.BA · e-Learning Center',
             duracion: '45 hours',
             fecha: 'October 15, 2026',
-            imagen: certificadoBd
+            imagen: certificadoBd,
+            miniatura: certificadoBdThumb
         }
     ]
 };

@@ -6,6 +6,27 @@ const EMAILJS_SERVICE_ID = 'service_sn5416w';
 const EMAILJS_TEMPLATE_ID = 'template_eb4afyr';
 const EMAILJS_PUBLIC_KEY = 'bdLrmdJldN-MoeQcl';
 
+// Tiempo mínimo entre envíos exitosos. Se guarda en localStorage para que
+// recargar la página no alcance para saltear la espera.
+export const COOLDOWN_MS = 60 * 1000;
+export const COOLDOWN_STORAGE_KEY = 'contactLastSent';
+
+const leerUltimoEnvio = () => {
+    try {
+        return Number(localStorage.getItem(COOLDOWN_STORAGE_KEY)) || 0;
+    } catch {
+        return 0;
+    }
+};
+
+const guardarUltimoEnvio = () => {
+    try {
+        localStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now()));
+    } catch {
+        // Modo privado / storage bloqueado: el cooldown simplemente no persiste.
+    }
+};
+
 export const useContactForm = () => {
     const { language } = useLanguage();
     
@@ -17,11 +38,27 @@ export const useContactForm = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setEstado({ ...estado, enviando: true, error: null });
-
         const form = e.target;
         const data = new FormData(form);
-        const email = data.get('email');
+        const email = String(data.get('email') || '').trim();
+
+        // 0. Honeypot: un humano nunca ve ni completa este campo. Si viene lleno es un bot:
+        //    simulamos éxito para no darle pistas y no enviamos nada.
+        if (data.get('_gotcha')) {
+            form.reset();
+            setEstado({ enviando: false, enviado: true, error: null });
+            return;
+        }
+
+        // 0b. Cooldown entre envíos para evitar dobles envíos y ráfagas.
+        const restante = COOLDOWN_MS - (Date.now() - leerUltimoEnvio());
+        if (restante > 0) {
+            const segundos = Math.ceil(restante / 1000);
+            setEstado({ enviando: false, enviado: false, error: language === 'es' ? `Ya enviaste un mensaje. Esperá ${segundos} segundos para enviar otro.` : `You already sent a message. Please wait ${segundos} seconds before sending another one.` });
+            return;
+        }
+
+        setEstado(prev => ({ ...prev, enviando: true, error: null }));
 
         // 1. Validación de formato (permite "+alias", y TLDs modernos de más de 6 caracteres)
         const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}$/;
@@ -50,21 +87,17 @@ export const useContactForm = () => {
             });
 
             if (response.ok) {
+                guardarUltimoEnvio();
                 form.reset();
                 window.grecaptcha.reset();
                 setEstado({ enviando: false, enviado: true, error: null });
                 setTimeout(() => setEstado(prev => ({ ...prev, enviado: false })), 5000);
 
-                // Auto-reply al visitante: best-effort, si falla no afecta la confirmación ya mostrada
-                const replyMessage = language === 'es'
-                    ? '¡Gracias por escribirme! Recibí tu mensaje y te voy a responder a la brevedad.'
-                    : 'Thanks for reaching out! I received your message and will get back to you shortly.';
-
-                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                    name: data.get('nombre'),
-                    email,
-                    reply_message: replyMessage
-                }, EMAILJS_PUBLIC_KEY).catch(err => console.error('Error al enviar el auto-reply:', err));
+                // Auto-reply al visitante: best-effort, si falla no afecta la confirmación ya mostrada.
+                // Solo enviamos el email de destino: todo el texto (asunto, saludo, mensaje) está
+                // fijo en la plantilla de EmailJS. Cualquier otro parámetro lo podría reescribir
+                // un atacante para mandar contenido propio desde nuestra cuenta.
+                emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { email }, EMAILJS_PUBLIC_KEY).catch(err => console.error('Error al enviar el auto-reply:', err));
             } else {
                 window.grecaptcha.reset();
                 setEstado({ enviando: false, enviado: false, error: language === 'es' ? "Hubo un error al enviar el mensaje." : "There was an error sending the message." });

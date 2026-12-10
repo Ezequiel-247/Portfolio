@@ -157,9 +157,12 @@ const Main = () =>{
                                         onClick={(event) => abrirCertificado(event, certificado.imagen, certificado.titulo)}
                                     >
                                         <img
-                                            src={certificado.imagen}
+                                            src={certificado.miniatura || certificado.imagen}
                                             alt={language === 'es' ? `Certificado: ${certificado.titulo}` : `Certificate: ${certificado.titulo}`}
+                                            width="940"
+                                            height="702"
                                             loading="lazy"
+                                            decoding="async"
                                         />
                                     </button>
                                 </article>
