@@ -11,9 +11,13 @@ function App() {
     return (
         <LanguageProvider>
             <Header />
-            <Main />
-            <Habilidades />
-            <Proyectos />
+            {/* <main> envuelve todo el contenido principal (inicio, stack y proyectos);
+                header, contacto/footer y widgets flotantes quedan afuera. */}
+            <main>
+                <Main />
+                <Habilidades />
+                <Proyectos />
+            </main>
             <Contactame />
             <ScrollToTop />
             <Chatbot />

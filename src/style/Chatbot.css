@@ -153,6 +153,7 @@
   color: var(--accent-color);
   font-family: 'Syne', sans-serif;
   font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .chatbot-close-btn {

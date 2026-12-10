@@ -3,26 +3,79 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" sizes="any" />
-    <link rel="alternate icon" type="image/png" href="/logo-preview.png?v=2" />
+    <link rel="alternate icon" type="image/png" href="/logo-email.png?v=3" />
+    <link rel="apple-touch-icon" href="/logo-email.png?v=3" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Portafolio de Eduardo Ezequiel Ortiz, Desarrollador Full-Stack especializado en Backend con experiencia en Node.js, Python, Flask y bases de datos." />
+    <meta name="description" content="Eduardo Ezequiel Ortiz, desarrollador Full Stack Backend en Buenos Aires: Node.js, Python y PostgreSQL. Experiencia en el INTA. Proyectos, CV y contacto." />
+    <meta name="author" content="Eduardo Ezequiel Ortiz" />
+    <meta name="theme-color" content="#1f242a" />
     <link rel="canonical" href="https://portfolio-ezequiel-qzz0.onrender.com/" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Ezequiel Ortiz · Portfolio" />
+    <meta property="og:locale" content="es_AR" />
     <meta property="og:url" content="https://portfolio-ezequiel-qzz0.onrender.com/" />
-    <meta property="og:title" content="Ezequiel Ortiz | Desarrollador Full-Stack" />
-    <meta property="og:description" content="Desarrollador de software con experiencia en el INTA creando soluciones Backend robustas." />
-    <meta property="og:image" content="https://portfolio-ezequiel-qzz0.onrender.com/logo-preview.png" />
+    <meta property="og:title" content="Ezequiel Ortiz | Desarrollador Full Stack Backend" />
+    <meta property="og:description" content="Desarrollador Full Stack con foco en Backend (Node.js, Python, PostgreSQL). Experiencia en el INTA. Mirá mis proyectos y descargá mi CV." />
+    <meta property="og:image" content="https://portfolio-ezequiel-qzz0.onrender.com/og-image.png" />
     <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1887" />
-    <meta property="og:image:height" content="689" />
-    <meta property="og:image:alt" content="Logo preview de Ezequiel Ortiz" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Ezequiel Ortiz, desarrollador Full Stack" />
+    <meta property="profile:first_name" content="Eduardo Ezequiel" />
+    <meta property="profile:last_name" content="Ortiz" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ezequiel Ortiz | Desarrollador Full-Stack" />
-    <meta name="twitter:description" content="Desarrollador de software con experiencia en el INTA creando soluciones Backend robustas." />
-    <meta name="twitter:image" content="https://portfolio-ezequiel-qzz0.onrender.com/logo-preview.png" />
-    <meta name="twitter:image:alt" content="Logo preview de Ezequiel Ortiz" />
+    <meta name="twitter:title" content="Ezequiel Ortiz | Desarrollador Full Stack Backend" />
+    <meta name="twitter:description" content="Desarrollador Full Stack con foco en Backend (Node.js, Python, PostgreSQL). Experiencia en el INTA. Mirá mis proyectos y descargá mi CV." />
+    <meta name="twitter:image" content="https://portfolio-ezequiel-qzz0.onrender.com/og-image.png" />
+    <meta name="twitter:image:alt" content="Logo de Ezequiel Ortiz, desarrollador Full Stack" />
+
+    <!-- Datos estructurados (schema.org): le dicen a Google explícitamente quién es la
+         persona detrás del sitio y lo vinculan con sus perfiles. Van en el HTML inicial,
+         así los buscadores los leen sin tener que ejecutar React. -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://portfolio-ezequiel-qzz0.onrender.com/#persona",
+          "name": "Eduardo Ezequiel Ortiz",
+          "alternateName": "Ezequiel Ortiz",
+          "jobTitle": "Desarrollador Full Stack Backend",
+          "description": "Desarrollador Full Stack con foco en Backend (Node.js, Python, PostgreSQL), con experiencia en el INTA.",
+          "url": "https://portfolio-ezequiel-qzz0.onrender.com/",
+          "image": "https://portfolio-ezequiel-qzz0.onrender.com/perfil.webp",
+          "email": "mailto:ezeortiz267@gmail.com",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Buenos Aires",
+            "addressCountry": "AR"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Universidad Nacional de Hurlingham (UNAHUR)",
+            "url": "https://unahur.edu.ar/"
+          },
+          "knowsAbout": ["Desarrollo Backend", "Node.js", "Python", "Flask", "PostgreSQL", "MongoDB", "SQL", "JavaScript", "React", "APIs REST"],
+          "knowsLanguage": ["es", "en"],
+          "sameAs": [
+            "https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b",
+            "https://github.com/Ezequiel-247"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://portfolio-ezequiel-qzz0.onrender.com/#sitio",
+          "url": "https://portfolio-ezequiel-qzz0.onrender.com/",
+          "name": "Ezequiel Ortiz · Portfolio",
+          "inLanguage": "es",
+          "author": { "@id": "https://portfolio-ezequiel-qzz0.onrender.com/#persona" }
+        }
+      ]
+    }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -45,7 +98,7 @@
     <!-- El script de reCAPTCHA (~1.1MB) se inyecta desde Contactame.jsx recién cuando
          el usuario se acerca al formulario, no acá: es carga muerta para quien nunca
          llega hasta el final de la página. -->
-    <title>Ezequiel Ortiz | Desarrollador Full Stack</title>
+    <title>Ezequiel Ortiz | Desarrollador Full Stack Backend · Node.js y Python</title>
   </head>
   <body>
     <script>

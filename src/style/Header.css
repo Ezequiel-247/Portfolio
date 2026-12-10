@@ -33,8 +33,6 @@
 
 /* El overlay vive dentro del header; este estado aplica el foco al contenido del sitio completo. */
 body.menu-open #root > main,
-body.menu-open #root > .habilidades-seccion,
-body.menu-open #root > .proyectos-seccion,
 body.menu-open #root > .contacto-seccion {
   filter: blur(7px) saturate(0.72);
   transition: filter 0.3s ease;

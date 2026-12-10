@@ -90,7 +90,7 @@ const Chatbot = () => {
                             <span className="material-symbols-outlined chatbot-header-icon">
                                 smart_toy
                             </span>
-                            <h4 className="chatbot-header-title">Asistente Virtual</h4>
+                            <p className="chatbot-header-title">Asistente Virtual</p>
                         </div>
                         <button onClick={() => setIsOpen(false)} className="chatbot-close-btn">✖</button>
                     </div>

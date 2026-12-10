@@ -46,7 +46,7 @@ const Main = () =>{
     }, [certificadoSeleccionado]);
 
     return (
-        <main className="main-container" id="inicio">
+        <div className="main-container" id="inicio">
             <section className="perfil-seccion">
                 {/* Columna Izquierda: Foto y redes */}
                 <div className="perfil-col-izquierda">
@@ -203,7 +203,7 @@ const Main = () =>{
                     </div>
                 )}
             </section>
-        </main>
+        </div>
     )
 };
 
