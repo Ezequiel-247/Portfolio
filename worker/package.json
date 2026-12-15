@@ -1,0 +1,17 @@
+{
+  "name": "portfolio-agente-ia",
+  "private": true,
+  "type": "module",
+  "description": "Backend del agente de IA del chatbot del portfolio (Cloudflare Worker + Gemini).",
+  "scripts": {
+    "conocimiento": "node scripts/generar-conocimiento.mjs",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "vitest run",
+    "revisar": "node scripts/revisar-convenciones.mjs"
+  },
+  "devDependencies": {
+    "espree": "^10.4.0",
+    "wrangler": "^4.36.0"
+  }
+}

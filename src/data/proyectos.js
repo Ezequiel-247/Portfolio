@@ -480,8 +480,10 @@ export const listaProyectos = {
                 "les permite gestionar su agenda y que sus clientes reserven turnos desde el celular, sin crear cuenta.\n\n" +
                 "• Backend en Django con PostgreSQL: reglas de disponibilidad por profesional, franjas horarias y descansos.\n" +
                 "• Confirmación por mail con archivo .ics para el calendario y enlace de WhatsApp con el mensaje armado.\n" +
-                "• Panel de administración en React + TypeScript: agenda del día, validación de comprobantes de seña, reportes y exportación a Excel.\n\n" +
-                "Podés probar el panel con el usuario: demo@peluqueria-demo.example.test / contraseña: PeluDemo-2026",
+                "• Panel de administración en React + TypeScript: agenda del día, validación de comprobantes de seña, reportes y exportación a Excel.\n" +
+                "• Ingeniería: 10 decisiones de arquitectura documentadas (ADR), contrato de API formal y 41 archivos de tests entre backend y frontend.\n\n" +
+                "Podés probar el panel con el usuario: demo@peluqueria-demo.example.test / contraseña: PeluDemo-2026\n\n" +
+                "Código privado: es un producto en desarrollo para comercializar. Puedo mostrar la arquitectura y el código en una entrevista técnica.",
             tecnologias: {
                 frontend: ["React", "TypeScript", "Tailwind CSS", "React Query"],
                 backend: ["Python", "Django", "PostgreSQL"],
@@ -618,8 +620,10 @@ export const listaProyectos = {
                 "it lets them manage their schedule while customers book appointments from their phone, without creating an account.\n\n" +
                 "• Django backend with PostgreSQL: availability rules per professional, time slots and breaks.\n" +
                 "• Email confirmation with an .ics calendar file and a WhatsApp link with a prefilled message.\n" +
-                "• Admin panel built with React + TypeScript: daily agenda, deposit receipt validation, reports and Excel export.\n\n" +
-                "You can try the admin panel with the user: demo@peluqueria-demo.example.test / password: PeluDemo-2026",
+                "• Admin panel built with React + TypeScript: daily agenda, deposit receipt validation, reports and Excel export.\n" +
+                "• Engineering: 10 documented architecture decisions (ADRs), a formal API contract and 41 test files across backend and frontend.\n\n" +
+                "You can try the admin panel with the user: demo@peluqueria-demo.example.test / password: PeluDemo-2026\n\n" +
+                "Private code: this is a product in development for commercial use. I can walk through the architecture and code in a technical interview.",
             tecnologias: {
                 frontend: ["React", "TypeScript", "Tailwind CSS", "React Query"],
                 backend: ["Python", "Django", "PostgreSQL"],

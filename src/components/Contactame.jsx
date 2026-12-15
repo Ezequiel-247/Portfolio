@@ -9,7 +9,7 @@ import DescargarCV from './DescargarCV';
 const RECAPTCHA_SITE_KEY = '6LdnikEtAAAAAPTI05U-5NLBOYgESy9Ezosd6lQk';
 
 const Contactame = () =>{
-    const { language } = useLanguage();
+    const { traducir } = useLanguage();
 
     // Consumimos la lógica desde nuestro Custom Hook
     const { estado, handleSubmit } = useContactForm();
@@ -83,28 +83,24 @@ const Contactame = () =>{
         <footer id="contacto" className="contacto-seccion" ref={footerRef}>
             <div className="contacto-container">
                 <div className="contacto-info">
-                    <h2 className='contactame-titulo'>{language === 'es' ? 'Contáctame' : 'Contact Me'}</h2>
+                    <h2 className='contactame-titulo'>{traducir('contacto.titulo')}</h2>
                     <p className="contacto-texto">
-                        {language === 'es'
-                            ? 'Puedes contactarme a través del siguiente formulario o mediante mis redes sociales:'
-                            : 'You can contact me through the following form or via my social networks:'}
+                        {traducir('contacto.texto')}
                     </p>
                     <p className="contacto-nota-spam">
-                        {language === 'es'
-                            ? '📩 Al enviar el formulario vas a recibir una respuesta automática confirmando tu mensaje. Si no la ves en tu bandeja de entrada, revisá spam o correo no deseado.'
-                            : "📩 After submitting the form you'll get an automatic reply confirming your message. If you don't see it in your inbox, check your spam/junk folder."}
+                        {traducir('contacto.notaSpam')}
                     </p>
                     <div className="redes-sociales-contacto">
                         <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer">
-                            <img className='icono' src={linkedinIcon} alt="LinkedIn" title={language === 'es' ? 'Mi LinkedIn' : 'My LinkedIn'}/>
+                            <img className='icono' src={linkedinIcon} alt="LinkedIn" title={traducir('redes.miLinkedin')}/>
                         </a>
                         <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer">
-                            <img className='icono' src={githubIcon} alt="GitHub" title={language === 'es' ? 'Mi GitHub' : 'My GitHub'}/>
+                            <img className='icono' src={githubIcon} alt="GitHub" title={traducir('redes.miGithub')}/>
                         </a>
                         <a
                             className="correo-contacto"
                             href="mailto:ezeortiz267@gmail.com"
-                            title={language === 'es' ? 'Enviar un correo' : 'Send an email'}
+                            title={traducir('contacto.enviarCorreo')}
                         >
                             <span className="material-symbols-outlined" aria-hidden="true">mail</span>
                             <span>ezeortiz267@gmail.com</span>
@@ -128,28 +124,26 @@ const Contactame = () =>{
                     <input type="hidden" name="_subject" value="Nuevo contacto desde tu Portafolio Web" />
 
                     <div className="campo">
-                        <label htmlFor="nombre">{language === 'es' ? 'Nombre' : 'Name'}</label>
-                        <input type="text" id="nombre" name="nombre" required maxLength={100} autoComplete="name" placeholder={language === 'es' ? 'Tu nombre' : 'Your name'} />
+                        <label htmlFor="nombre">{traducir('contacto.nombre')}</label>
+                        <input type="text" id="nombre" name="nombre" required maxLength={100} autoComplete="name" placeholder={traducir('contacto.nombrePlaceholder')} />
                     </div>
                     <div className="campo">
                         <label htmlFor="email">Email</label>
-                        <input type="email" id="email" name="email" required maxLength={254} autoComplete="email" placeholder={language === 'es' ? 'tu@email.com' : 'your@email.com'} />
+                        <input type="email" id="email" name="email" required maxLength={254} autoComplete="email" placeholder={traducir('contacto.emailPlaceholder')} />
                     </div>
                     <div className="campo">
-                        <label htmlFor="mensaje">{language === 'es' ? 'Mensaje' : 'Message'}</label>
-                        <textarea id="mensaje" name="mensaje" rows="5" required minLength={10} maxLength={3000} placeholder={language === 'es' ? 'Escribe tu mensaje aquí...' : 'Write your message here...'}></textarea>
+                        <label htmlFor="mensaje">{traducir('contacto.mensaje')}</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required minLength={10} maxLength={3000} placeholder={traducir('contacto.mensajePlaceholder')}></textarea>
                     </div>
 
                     {/* Verificación Anti-Robot: Google reCAPTCHA (validado por Formspree del lado del servidor) */}
                     <div ref={recaptchaRef}></div>
 
                     {estado.error && <p className="mensaje-error">{estado.error}</p>}
-                    {estado.enviado && <p className="mensaje-exito">{language === 'es' ? '¡Mensaje enviado con éxito!' : 'Message sent successfully!'}</p>}
+                    {estado.enviado && <p className="mensaje-exito">{traducir('contacto.enviado')}</p>}
 
                     <button type="submit" className="btn-enviar" disabled={estado.enviando}>
-                        {estado.enviando 
-                            ? (language === 'es' ? 'Enviando...' : 'Sending...') 
-                            : (language === 'es' ? 'Enviar Mensaje' : 'Send Message')}
+                        {traducir(estado.enviando ? 'contacto.enviando' : 'contacto.enviar')}
                     </button>
                 </form>
             </div>
@@ -157,11 +151,11 @@ const Contactame = () =>{
             <div className="footer-bottom">
                 <div className="footer-brand-block">
                     <span className="footer-brand">Eduardo Ezequiel Ortiz</span>
-                    <p className="footer-copyright">&copy; {new Date().getFullYear()} {language === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.'}</p>
+                    <p className="footer-copyright">&copy; {new Date().getFullYear()} {traducir('contacto.derechos')}</p>
                 </div>
-                <nav className="footer-links" aria-label={language === 'es' ? 'Enlaces del pie de página' : 'Footer links'}>
-                    <a href="#habilidades">{language === 'es' ? 'Stack' : 'Stack'}</a>
-                    <a href="#proyectos">{language === 'es' ? 'Proyectos' : 'Projects'}</a>
+                <nav className="footer-links" aria-label={traducir('contacto.enlacesPie')}>
+                    <a href="#habilidades">{traducir('contacto.pieStack')}</a>
+                    <a href="#proyectos">{traducir('contacto.pieProyectos')}</a>
                     <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </nav>

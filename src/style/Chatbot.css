@@ -1,140 +1,129 @@
-/* ── CONTENEDOR Y BOTÓN CHATBOT ────────────────────────────── */
+/* ============================================================
+   CHATBOT — Botón flotante, globo de bienvenida y ventana de chat
+   Mobile-first: los estilos base son para celular y el bloque
+   @media (min-width: 768px) del final ajusta todo para escritorio.
+   ============================================================ */
+
+/* ── CONTENEDOR ────────────────────────────────────────────── */
 .chatbot-container {
+  /* Medidas compartidas: el globo y su triangulito se calculan a partir
+     del tamaño del botón, así cambiar el botón no los desalinea. */
+  --chatbot-btn-size: 60px;
+  --chatbot-tooltip-gap: 15px;
+  --chatbot-tooltip-arrow: 18px;
+
   position: fixed;
   bottom: 20px;
-  right: 20px; /* Movido a la derecha */
-  z-index: 1000;
+  right: 20px;
+  z-index: var(--z-chatbot);
   display: flex;
   flex-direction: column;
-  align-items: flex-end; /* Asegura que la ventana/globo crezcan hacia la izquierda */
-  transition: transform 0.15s ease-out; /* Suaviza el corrimiento hacia arriba sobre el footer */
+  align-items: flex-end; /* La ventana y el globo crecen hacia la izquierda */
+  transition: transform 0.15s ease-out; /* Suaviza el corrimiento JS sobre el footer */
 }
 
-/* When CV modal is open, prevent interacting with the chatbot */
+/* Con el modal del CV abierto, el chatbot no debe recibir clics */
 .cv-modal-open .chatbot-container {
   pointer-events: none;
   opacity: 0.85;
 }
 
+/* ── BOTÓN FLOTANTE ────────────────────────────────────────── */
 .chatbot-toggle-btn {
-  border-radius: 50%;
-  width: 60px; /* Tamaño compacto para celular */
-  height: 60px;
+  position: relative;
+  width: var(--chatbot-btn-size);
+  height: var(--chatbot-btn-size);
   padding: 0;
+  border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 1.8rem;
-  transition: all 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+  /* Entra con un pequeño rebote; al cerrar el chat reaparece igual */
+  animation: chatbot-btn-entrada 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
 }
 
-/* ── CHATBOT ───────────────────────────────────────────────── */
-.chatbot-window {
-  width: 90vw;
-  max-width: 340px;
-  height: 460px;
-  background: var(--card-bg);
-  border: 1px solid var(--card-border);
-  border-radius: 16px;
-  display: flex;
-  flex-direction: column;
-  box-shadow: 0 4px 32px var(--card-shadow);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  transition: width 0.3s ease, height 0.3s ease, max-width 0.3s ease;
+/* Primera carga: espera a que la página se asiente antes de entrar */
+.chatbot-toggle-btn--invite {
+  animation-delay: 0.3s;
 }
 
-/* En mobile el chat ocupa toda la pantalla: con los mensajes + las 5 opciones
-   siempre visibles, una ventana chica de 460px desbordaba y se veía apretado. */
-@media (max-width: 767px) {
-  .chatbot-window {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100vh;
-    height: 100dvh;
-    max-width: none;
-    border-radius: 0;
-  }
+/* Mientras nunca se abrió el chat, un anillo "late" para invitar al clic */
+.chatbot-toggle-btn--invite::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--accent-color);
+  animation: chatbot-pulso 2s ease-out 1.2s infinite;
+  pointer-events: none;
 }
 
-@media (min-width: 768px) {
-  .chatbot-container {
-    right: auto; /* Anula la alineación a la derecha del celular */
-    left: 20px; /* Lo mueve a la izquierda en PC */
-    align-items: flex-start; /* Hace que la ventana crezca hacia la derecha */
-  }
-  .chatbot-window {
-    width: 460px;
-    max-width: none;
-    height: 650px;
-  }
-  .chatbot-toggle-btn {
-    width: 85px; /* Vuelve al tamaño grande en escritorio */
-    height: 85px;
-    font-size: 2.5rem;
-  }
-}
-
-/* ── TOOLTIP DEL CHATBOT ───────────────────────────────────── */
+/* ── GLOBO DE BIENVENIDA ───────────────────────────────────── */
 .chatbot-tooltip {
   position: absolute;
-  bottom: 75px; /* Ajustado al botón de celular */
-  right: 0; /* Pegado a la derecha */
-  background: var(--accent-color);
-  color: #020407; /* Texto oscuro para contrastar con el accent */
-  padding: 10px 16px; /* Relleno compacto */
+  bottom: calc(var(--chatbot-btn-size) + var(--chatbot-tooltip-gap));
+  right: 0;
+  padding: 10px 16px;
   border-radius: 14px;
-  font-size: 1rem; /* Texto de celular */
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  font-size: 1rem;
   font-weight: 700;
   white-space: nowrap;
   box-shadow: 0 4px 16px var(--accent-glow);
-  animation: float-tooltip 3s ease-in-out infinite;
-  pointer-events: none; /* Para que no interfiera si el usuario hace clic cerca */
+  pointer-events: none; /* No bloquea clics cercanos al botón */
+  /* Aparece con un "pop" después del botón y luego queda flotando */
+  animation:
+    chatbot-tooltip-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 1s backwards,
+    chatbot-tooltip-flotar 3s ease-in-out 1.5s infinite;
 }
 
-/* El triangulito que apunta hacia el botón */
+/* Triangulito que apunta al centro del botón */
 .chatbot-tooltip::after {
   content: '';
   position: absolute;
-  bottom: -8px;
-  right: 22px; /* Centrado hacia el botón móvil (60px) */
-  width: 18px; /* Pico del diálogo agrandado */
-  height: 18px;
+  bottom: calc(var(--chatbot-tooltip-arrow) / -2 + 1px);
+  right: calc(var(--chatbot-btn-size) / 2 - var(--chatbot-tooltip-arrow) / 2);
+  width: var(--chatbot-tooltip-arrow);
+  height: var(--chatbot-tooltip-arrow);
   background: var(--accent-color);
   transform: rotate(45deg);
   border-bottom-right-radius: 3px;
 }
 
-/* Animación de flotación suave */
-@keyframes float-tooltip {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+/* ── VENTANA ───────────────────────────────────────────────── */
+/* En celular ocupa toda la pantalla: con los mensajes y las 5 opciones
+   siempre visibles, una ventana chica desbordaba y se veía apretada. */
+.chatbot-window {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh; /* Descuenta la barra del navegador en celulares */
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 32px var(--card-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  /* Al abrir, la ventana "crece" desde el botón */
+  transform-origin: bottom right;
+  animation: chatbot-ventana-abrir 0.35s cubic-bezier(0.34, 1.3, 0.64, 1) backwards;
 }
 
-/* Tooltip responsivo para escritorio */
-@media (min-width: 768px) {
-  .chatbot-tooltip {
-    bottom: 100px;
-    right: auto;
-    left: 0;
-    padding: 14px 24px;
-    border-radius: 16px;
-    font-size: 1.4rem;
-  }
-  .chatbot-tooltip::after {
-    right: auto;
-    left: 34px; /* Centrado hacia el botón izquierdo de escritorio (85px) */
-  }
-}
-
-/* ── CHATBOT HEADER ────────────────────────────────────────── */
 .chatbot-header {
-  padding: 16px 20px;
-  border-bottom: 1px solid var(--card-border);
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--card-border);
 }
 
 .chatbot-header-left {
@@ -159,34 +148,31 @@
 .chatbot-close-btn {
   background: none;
   border: none;
+  border-radius: 8px;
   color: var(--text-color);
   cursor: pointer;
   font-size: 1.5rem;
 }
 
-/* ── CHATBOT MENSAJES ──────────────────────────────────────── */
+/* ── MENSAJES ──────────────────────────────────────────────── */
 .chatbot-messages {
   flex: 1;
-  padding: 20px;
-  overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 14px;
+  padding: 20px;
+  overflow-y: auto;
 }
 
 .chatbot-message {
+  max-width: 85%;
   padding: 12px 16px;
   border-radius: 14px;
   font-size: 0.95rem;
   line-height: 1.5;
-  max-width: 85%;
   white-space: pre-wrap;
-}
-
-.chatbot-message--user {
-  align-self: flex-end;
-  background: var(--accent-color);
-  color: #000;
+  /* Cada mensaje entra deslizándose desde su lado */
+  animation: chatbot-mensaje-bot 0.35s ease-out backwards;
 }
 
 .chatbot-message--bot {
@@ -195,38 +181,67 @@
   color: var(--text-color);
 }
 
+.chatbot-message--user {
+  align-self: flex-end;
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  animation-name: chatbot-mensaje-user;
+}
+
 .chatbot-message-action {
   display: block;
   margin-top: 12px;
   padding: 10px;
+  border: 1px solid var(--accent-color);
+  border-radius: 8px;
   background: var(--bg-secondary);
   color: var(--accent-color);
-  text-decoration: none;
-  border-radius: 8px;
-  border: 1px solid var(--accent-color);
-  text-align: center;
-  font-weight: bold;
   font-size: 0.95rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
 }
 
-/* ── CHATBOT OPCIONES ──────────────────────────────────────── */
+/* Indicador "escribiendo...": tres puntos que rebotan */
+.chatbot-typing {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 14px 18px;
+}
+
+.chatbot-typing span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  animation: chatbot-punto 1s ease-in-out infinite;
+}
+
+.chatbot-typing span:nth-child(2) { animation-delay: 0.15s; }
+.chatbot-typing span:nth-child(3) { animation-delay: 0.3s; }
+
+/* ── OPCIONES ──────────────────────────────────────────────── */
 .chatbot-options {
-  padding: 15px;
-  border-top: 1px solid var(--card-border);
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  padding: 15px;
+  border-top: 1px solid var(--card-border);
 }
 
 .chatbot-option-btn {
-  background: var(--bg-color);
-  border: 1px solid var(--card-border);
-  color: var(--text-color);
   padding: 10px 14px;
+  border: 1px solid var(--card-border);
   border-radius: 12px;
+  background: var(--bg-color);
+  color: var(--text-color);
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background 0.3s, border-color 0.3s;
+  transition: background-color 0.3s, border-color 0.3s;
+  /* Cascada: cada opción entra 70ms después de la anterior (--i viene del JSX) */
+  animation: chatbot-opcion-entrada 0.4s ease-out backwards;
+  animation-delay: calc(0.25s + var(--i, 0) * 70ms);
 }
 
 .chatbot-option-btn:hover {
@@ -235,10 +250,122 @@
 }
 
 body.light-mode .chatbot-option-btn {
-  background: var(--btn-bg); /* Un verde salvia claro de tu paleta (rgba(139, 168, 142, 0.2)) */
+  background: var(--btn-bg);
 }
 
 body.light-mode .chatbot-option-btn:hover {
-  background: rgba(139, 168, 142, 0.849); /* Un verde apenas más intenso al pasar el mouse */
-  border-color: var(--accent-color);
+  background: var(--btn-bg-hover);
+}
+
+/* ── FOCO CON TECLADO ──────────────────────────────────────── */
+/* Solo aparece al navegar con teclado (no al hacer clic con el mouse) */
+.chatbot-toggle-btn:focus-visible,
+.chatbot-close-btn:focus-visible,
+.chatbot-option-btn:focus-visible,
+.chatbot-message-action:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 3px;
+}
+
+/* ── ESCRITORIO ────────────────────────────────────────────── */
+@media (min-width: 768px) {
+  .chatbot-container {
+    --chatbot-btn-size: 85px;
+    right: auto;
+    left: 20px; /* En PC el chatbot vive a la izquierda */
+    align-items: flex-start; /* La ventana y el globo crecen hacia la derecha */
+  }
+
+  .chatbot-toggle-btn {
+    font-size: 2.5rem;
+  }
+
+  .chatbot-tooltip {
+    right: auto;
+    left: 0;
+    padding: 14px 24px;
+    border-radius: 16px;
+    font-size: 1.4rem;
+  }
+
+  .chatbot-tooltip::after {
+    right: auto;
+    left: calc(var(--chatbot-btn-size) / 2 - var(--chatbot-tooltip-arrow) / 2);
+  }
+
+  .chatbot-window {
+    position: static; /* Vuelve a ser una ventana dentro del contenedor */
+    width: 460px;
+    height: 650px;
+    border-radius: 16px;
+    transform-origin: bottom left;
+  }
+}
+
+/* ── ANIMACIONES ───────────────────────────────────────────── */
+/* Todas llevan el prefijo chatbot-: los @keyframes son globales en el sitio */
+@keyframes chatbot-btn-entrada {
+  from { opacity: 0; transform: scale(0.3) translateY(30px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes chatbot-pulso {
+  0%   { transform: scale(1);   opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+@keyframes chatbot-tooltip-pop {
+  from { opacity: 0; transform: scale(0.5) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes chatbot-tooltip-flotar {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+
+@keyframes chatbot-ventana-abrir {
+  from { opacity: 0; transform: scale(0.6) translateY(20px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@keyframes chatbot-mensaje-bot {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes chatbot-mensaje-user {
+  from { opacity: 0; transform: translateX(16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes chatbot-punto {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}
+
+@keyframes chatbot-opcion-entrada {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ACCESIBILIDAD: REDUCIR MOVIMIENTO ─────────────────────── */
+/* Si la persona pidió menos animaciones en su sistema, se apagan todas */
+@media (prefers-reduced-motion: reduce) {
+  .chatbot-toggle-btn,
+  .chatbot-tooltip,
+  .chatbot-window,
+  .chatbot-message,
+  .chatbot-option-btn,
+  .chatbot-typing span {
+    animation: none;
+  }
+
+  .chatbot-toggle-btn--invite::after {
+    display: none;
+  }
+
+  .chatbot-typing span {
+    opacity: 0.7;
+  }
 }

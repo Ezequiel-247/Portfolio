@@ -123,7 +123,9 @@ body.light-mode .redes-sociales-contacto .icono {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition-property: transform, box-shadow, background-color, color, border-color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
   box-shadow: 0 0 20px var(--accent-glow);
 }
 
@@ -140,7 +142,7 @@ body.light-mode .redes-sociales-contacto .icono {
   align-items: center;
   justify-content: center;
   background: rgba(0,0,0,0.5);
-  z-index: 2000;
+  z-index: var(--z-modal-cv);
 }
 .cv-modal-card {
   position: relative;
@@ -343,7 +345,8 @@ body.light-mode .campo textarea {
   font-size: 0.9rem;
   font-weight: 700;
   letter-spacing: 0.04em;
-  transition: all 0.3s;
+  transition-property: transform, box-shadow, opacity, background-color, color;
+  transition-duration: 0.3s;
   box-shadow: 0 0 20px var(--accent-glow);
   margin-top: 6px;
 }

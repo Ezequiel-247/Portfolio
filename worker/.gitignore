@@ -1,0 +1,7 @@
+node_modules
+.wrangler
+.dev.vars*
+!.dev.vars.example
+.env*
+# Se regenera con `npm run conocimiento` (y en cada dev/deploy).
+generado/

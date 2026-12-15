@@ -1,17 +1,19 @@
 import { useEffect, useRef } from 'react';
 import '../style/Chatbot.css';
 import { useChatbot } from '../hooks/useChatbot';
+import { useLanguage } from '../context/LanguageContext';
 
 const Chatbot = () => {
-    // Consumimos todo desde nuestro hook personalizado
-    const { 
-        language, 
+    const { traducir } = useLanguage();
+    // Consumimos el estado de la conversación desde nuestro hook personalizado
+    const {
         isOpen, 
         setIsOpen, 
         hasOpened, 
         setHasOpened, 
-        messages, 
-        opciones, 
+        messages,
+        isTyping,
+        opciones,
         handleOptionClick 
     } = useChatbot();
 
@@ -23,7 +25,7 @@ const Chatbot = () => {
     useEffect(() => {
         // Scrollea automáticamente hacia el último mensaje cuando la lista cambia
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
-    }, [messages]);
+    }, [messages, isTyping]);
 
     useEffect(() => {
         const container = containerRef.current;
@@ -73,11 +75,13 @@ const Chatbot = () => {
                 <>
                     {!hasOpened && (
                         <div className="chatbot-tooltip">
-                            {language === 'es' ? '¡Hola! Estoy aquí 👋' : 'Hi! I am here 👋'}
+                            {traducir('chatbot.saludoGlobo')}
                         </div>
                     )}
-                    <button 
-                        className="btn-primary chatbot-toggle-btn" 
+                    <button
+                        // Mientras nunca se abrió, el botón "invita" con un pulso
+                        className={`btn-primary chatbot-toggle-btn ${!hasOpened ? 'chatbot-toggle-btn--invite' : ''}`}
+                        aria-label={traducir('chatbot.abrir')}
                         onClick={() => { setIsOpen(true); setHasOpened(true); }}
                     >
                         💬
@@ -90,12 +94,18 @@ const Chatbot = () => {
                             <span className="material-symbols-outlined chatbot-header-icon">
                                 smart_toy
                             </span>
-                            <p className="chatbot-header-title">Asistente Virtual</p>
+                            <p className="chatbot-header-title">{traducir('chatbot.titulo')}</p>
                         </div>
-                        <button onClick={() => setIsOpen(false)} className="chatbot-close-btn">✖</button>
+                        <button
+                            onClick={() => setIsOpen(false)}
+                            className="chatbot-close-btn"
+                            aria-label={traducir('chatbot.cerrar')}
+                        >
+                            ✖
+                        </button>
                     </div>
 
-                    <div className="chatbot-messages">
+                    <div className="chatbot-messages" aria-live="polite">
                         {messages.map((msg, idx) => (
                             <div
                                 key={idx}
@@ -117,6 +127,15 @@ const Chatbot = () => {
                                 )}
                             </div>
                         ))}
+                        {isTyping && (
+                            <div
+                                className="chatbot-message chatbot-message--bot chatbot-typing"
+                                role="img"
+                                aria-label={traducir('chatbot.escribiendo')}
+                            >
+                                <span /><span /><span />
+                            </div>
+                        )}
                         {/* Este div invisible siempre estará al final para que el auto-scroll apunte aquí */}
                         <div ref={messagesEndRef} />
                     </div>
@@ -127,6 +146,8 @@ const Chatbot = () => {
                                 key={idx}
                                 onClick={() => handleOptionClick(opt)}
                                 className="chatbot-option-btn"
+                                // --i escalona la entrada de cada opción (efecto cascada)
+                                style={{ '--i': idx }}
                             >
                                 {opt.text}
                             </button>

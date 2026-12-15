@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 
 const DescargarCV = () => {
-  const { language } = useLanguage();
+  const { traducir } = useLanguage();
   const [lastCvLang, setLastCvLang] = useState('es');
   const [modalOpen, setModalOpen] = useState(false);
 
@@ -71,30 +71,30 @@ const DescargarCV = () => {
         className="btn btn-primary"
         aria-haspopup="dialog"
         aria-expanded={modalOpen}
-        aria-label={language === 'es' ? 'Descargar Curriculum' : 'Download Resume'}
+        aria-label={traducir('cv.descargarEtiqueta')}
       >
-        {language === 'es' ? 'Descargar CV' : 'Download CV'}
+        {traducir('cv.descargar')}
       </button>
 
       {modalOpen && (
-        <div className="cv-modal-overlay" role="dialog" aria-modal="true" aria-label={language === 'es' ? 'Seleccionar idioma de CV' : 'Select resume language'} onClick={() => setModalOpen(false)}>
+        <div className="cv-modal-overlay" role="dialog" aria-modal="true" aria-label={traducir('cv.elegirIdioma')} onClick={() => setModalOpen(false)}>
           <div className="cv-modal-card" onClick={(e) => e.stopPropagation()}>
-            <button aria-label={language === 'es' ? 'Cerrar' : 'Close'} className="cv-modal-close" onClick={() => setModalOpen(false)}>
+            <button aria-label={traducir('cv.cerrar')} className="cv-modal-close" onClick={() => setModalOpen(false)}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <path d="M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M6 6L18 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
-            <p className="cv-modal-question">{language === 'es' ? '¿En qué idioma quieres descargar mi curriculum?' : 'Which language would you like to download the resume in?'}</p>
-            <p className="cv-modal-subtitle">{language === 'es' ? 'Puedes elegir Español o Inglés. Tu última elección será recordada.' : 'You can choose Spanish or English. Your last choice will be remembered.'}</p>
+            <p className="cv-modal-question">{traducir('cv.pregunta')}</p>
+            <p className="cv-modal-subtitle">{traducir('cv.subtitulo')}</p>
             <div className="cv-modal-actions">
               <button type="button" onClick={() => downloadFile('es')} className="btn btn-primary cv-modal-btn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M8 11l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <span>{language === 'es' ? 'Español' : 'Spanish'}</span>
+                <span>{traducir('cv.espanol')}</span>
               </button>
               <button type="button" onClick={() => downloadFile('en')} className="btn btn-secondary cv-modal-btn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M8 11l4 4 4-4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/><path d="M21 21H3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
-                <span>{language === 'es' ? 'Inglés' : 'English'}</span>
+                <span>{traducir('cv.ingles')}</span>
               </button>
             </div>
           </div>

@@ -171,7 +171,7 @@ body.light-mode .badge-en-curso {
 .degree-certificate-overlay {
   position: fixed;
   inset: 0;
-  z-index: 2100;
+  z-index: var(--z-modal-certificado);
   display: flex;
   align-items: center;
   justify-content: center;

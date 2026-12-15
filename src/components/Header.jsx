@@ -9,7 +9,7 @@ const Header = () => {
     const [menuOpen, setMenuOpen] = useState(false);
 
     // Obtenemos el idioma y la función para cambiarlo desde nuestro Contexto
-    const { language, toggleLanguage } = useLanguage();
+    const { language, toggleLanguage, traducir } = useLanguage();
     
     // Obtenemos la lógica del tema desde nuestro Custom Hook
     const { darkMode, toggleTheme } = useTheme();
@@ -35,20 +35,20 @@ const Header = () => {
     return (
     <header className="encabezado">
         {/* Botón Hamburguesa (Visible solo en móvil) */}
-        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={language === 'es' ? 'Abrir menú' : 'Open menu'} title={language === 'es' ? 'Abrir menú' : 'Open menu'}>
+        <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-expanded={menuOpen} aria-label={traducir('header.abrirMenu')} title={traducir('header.abrirMenu')}>
             <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
                 <path fillRule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5zm0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5z"/>
             </svg>
-            <span>{language === 'es' ? 'Menú' : 'Menu'}</span>
+            <span>{traducir('header.menu')}</span>
         </button>
 
         {/* Accesos directos a redes, visibles en mobile sin necesidad de abrir el menú */}
         <div className="redes-header">
-            <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer" title={language === 'es' ? 'Mi LinkedIn' : 'My LinkedIn'}>
+            <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer" title={traducir('redes.miLinkedin')}>
                 <img className="icono" src={linkedinIcon} alt="" />
                 <span>LinkedIn</span>
             </a>
-            <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer" title={language === 'es' ? 'Mi GitHub' : 'My GitHub'}>
+            <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer" title={traducir('redes.miGithub')}>
                 <img className="icono" src={githubIcon} alt="" />
                 <span>GitHub</span>
             </a>
@@ -56,25 +56,25 @@ const Header = () => {
 
         <nav className={`nav ${menuOpen ? 'active' : ''}`}>
             {/* Botón Cerrar (Visible solo dentro del menú móvil) */}
-            <button className="close-menu" onClick={() => setMenuOpen(false)} aria-label={language === 'es' ? 'Cerrar menú' : 'Close menu'} title={language === 'es' ? 'Cerrar menú' : 'Close menu'}>
+            <button className="close-menu" onClick={() => setMenuOpen(false)} aria-label={traducir('header.cerrarMenu')} title={traducir('header.cerrarMenu')}>
                 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
                     <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708z"/>
                 </svg>
-                <span>{language === 'es' ? 'Cerrar' : 'Close'}</span>
+                <span>{traducir('header.cerrar')}</span>
             </button>
 
-            <a href="#inicio" onClick={() => setMenuOpen(false)}>{language === 'es' ? 'Sobre Mi' : 'About Me'}</a>
-            <a href="#educacion" onClick={() => setMenuOpen(false)}>{language === 'es' ? 'Educación' : 'Education'}</a>
-            <a href="#habilidades" onClick={() => setMenuOpen(false)}>{language === 'es' ? 'Stack Tecnológico' : 'Tech Stack'}</a>
-            <a href="#proyectos" onClick={() => setMenuOpen(false)}>{language === 'es' ? 'Mis Proyectos' : 'My Projects'}</a>
-            <a href="#contacto" onClick={() => setMenuOpen(false)}>{language === 'es' ? 'Contáctame' : 'Contact Me'}</a>
+            <a href="#inicio" onClick={() => setMenuOpen(false)}>{traducir('header.sobreMi')}</a>
+            <a href="#educacion" onClick={() => setMenuOpen(false)}>{traducir('header.educacion')}</a>
+            <a href="#habilidades" onClick={() => setMenuOpen(false)}>{traducir('header.stack')}</a>
+            <a href="#proyectos" onClick={() => setMenuOpen(false)}>{traducir('header.proyectos')}</a>
+            <a href="#contacto" onClick={() => setMenuOpen(false)}>{traducir('header.contacto')}</a>
             
             {/* Botón para cambiar de idioma */}
             <button className="lang-btn" onClick={toggleLanguage} title="Cambiar Idioma / Change Language">
                 {language.toUpperCase()}
             </button>
 
-            <button className="theme-btn" onClick={toggleTheme} title={darkMode ? (language === 'es' ? "Cambiar a Modo Claro" : "Switch to Light Mode") : (language === 'es' ? "Cambiar a Modo Oscuro" : "Switch to Dark Mode")}>
+            <button className="theme-btn" onClick={toggleTheme} title={traducir(darkMode ? 'header.modoClaro' : 'header.modoOscuro')}>
                 {darkMode ? (
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                         <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0V.5A.5.5 0 0 1 8 0zm0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13zm8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5zM3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8zm10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0zm-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0zm9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707zM4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708z"/>
@@ -92,7 +92,7 @@ const Header = () => {
             <div
                 className="overlay"
                 onClick={() => setMenuOpen(false)}
-                aria-label={language === 'es' ? 'Cerrar menú' : 'Close menu'}
+                aria-label={traducir('header.cerrarMenu')}
             ></div>
         )}
     </header>

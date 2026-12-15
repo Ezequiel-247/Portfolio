@@ -21,11 +21,23 @@
   --accent-glow:     rgba(98, 192, 247, 0.15);
   --accent-glow-md:  rgba(98, 192, 247, 0.25);
   --btn-bg:          rgba(98, 192, 247, 0.12);
+  --accent-contrast: #020407; /* Texto legible sobre fondo var(--accent-color) */
   /* Colores específicos para las tarjetas de tecnología */
   --tech-green:      #4CAF71;
   --tech-purple:     #9C27B0;
   --tech-cyan:       #00BCD4;
   --tech-orange:     #FF9800;
+}
+
+/* ── CAPAS (z-index) ───────────────────────────────────────── */
+/* Escala única para todo lo que flota sobre la página. Ordenadas de
+   abajo hacia arriba: un modal siempre tapa al header y al chatbot. */
+:root {
+  --z-scroll-top:  999;
+  --z-header:      1000;
+  --z-chatbot:     1000;
+  --z-modal-cv:    2000;
+  --z-modal-certificado: 2100;
 }
 
 /* ── TEMA CLARO ────────────────────────────────────────────── */
@@ -42,6 +54,7 @@ body.light-mode {
   --accent-glow:     rgba(74, 101, 78, 0.15);
   --accent-glow-md:  rgba(74, 101, 78, 0.25);
   --btn-bg:          rgba(139, 168, 142, 0.2);
+  --btn-bg-hover:    rgba(139, 168, 142, 0.85);
   /* Colores adaptados a la estética natural/minimalista */
   --tech-green:      #334d38;
   --tech-purple:     #536256;
@@ -147,6 +160,36 @@ a, button {
   font-family: 'Inter', sans-serif;
 }
 
+/* ── REVELADO AL HACER SCROLL ──────────────────────────────── */
+/* El hook useReveal agrega .reveal cuando el elemento entra en pantalla.
+   Se usa animation y no transition: al terminar no retiene el transform,
+   así no pisa el efecto hover (translateY) que tiene cada card. */
+.reveal-item {
+  opacity: 0;
+}
+
+.reveal-item.reveal {
+  opacity: 1;
+  animation: revelar-subir 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  /* --reveal-i (desde el JSX) escalona los elementos de una misma fila */
+  animation-delay: calc(var(--reveal-i, 0) * 100ms);
+}
+
+@keyframes revelar-subir {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-item {
+    opacity: 1;
+  }
+
+  .reveal-item.reveal {
+    animation: none;
+  }
+}
+
 /* ── SCROLLBAR custom ──────────────────────────────────────── */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg-color); }
@@ -183,14 +226,16 @@ body.light-mode ::selection {
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 999;
+  z-index: var(--z-scroll-top);
   box-shadow: 0 4px 20px var(--card-shadow);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   opacity: 0;
   visibility: hidden;
   transform: translateY(calc(-50% + 20px));
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition-property: opacity, visibility, transform, background-color, color, box-shadow;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .btn-scroll-top svg {

@@ -7,7 +7,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: var(--z-header);
 
   display: flex;
   align-items: center;
@@ -138,6 +138,8 @@ body.light-mode .nav a:hover {
     border: none;
     color: var(--text-color);
     cursor: pointer;
+    /* Los z-index del menú mobile (toggle, nav y overlay) son internos:
+       .encabezado ya crea su propio contexto de apilamiento con --z-header. */
     z-index: 1001;
   }
 

@@ -419,7 +419,9 @@ body.light-mode .tech-icon-img[src*="jinja"] {
   align-items: center;
   gap: 6px;
   padding: 7px 16px;
-  transition: all 0.25s ease;
+  transition-property: transform, box-shadow, border-color, color, background-color;
+  transition-duration: 0.25s;
+  transition-timing-function: ease;
 }
 
 .btn-repo {

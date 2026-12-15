@@ -4,13 +4,15 @@ import githubIcon from '../img/github.svg';
 import { listaProyectos, iconos, iconosMaterialSymbols, notaTecnica } from "../data/proyectos";
 import youtubeIcon from '../img/youtube.svg';
 import { useLanguage } from '../context/LanguageContext';
+import { useReveal } from '../hooks/useReveal';
 
 const Proyectos = () => {
     const [expandidos, setExpandidos] = useState({});
     const [filtroActivo, setFiltroActivo] = useState('todos');
     const [activeSlide, setActiveSlide] = useState(0);
-    const { language } = useLanguage();
-    const sectionRef = useRef(null);
+    const { language, traducir } = useLanguage();
+    // Las cards se revelan al entrar en pantalla; se vuelven a observar al filtrar o cambiar idioma
+    const sectionRef = useReveal('.card-proyecto', `${filtroActivo}-${language}`);
     const carruselRef = useRef(null);
     const cardRefsMobile = useRef([]);
 
@@ -23,11 +25,7 @@ const Proyectos = () => {
         ? proyectosActuales 
         : proyectosActuales.filter(p => p.tipo === filtroActivo);
 
-    const filtros = [
-        { id: 'todos', es: 'Todos', en: 'All' },
-        { id: 'laboral', es: 'Experiencia laboral', en: 'Work experience' },
-        { id: 'personal', es: 'Proyectos personales', en: 'Personal projects' },
-    ];
+    const filtros = ['todos', 'laboral', 'personal'];
 
     const toggleLeerMas = (proyectoId) => {
         setExpandidos(prev => ({ ...prev, [proyectoId]: !prev[proyectoId] }));
@@ -40,25 +38,6 @@ const Proyectos = () => {
             card.scrollIntoView({ behavior: 'smooth', inline: 'start', block: 'nearest' });
         }
     };
-
-    useEffect(() => {
-        const contenedor = sectionRef.current;
-        if (!contenedor) return;
-
-        const cards = contenedor.querySelectorAll('.card-proyecto');
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('reveal');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.1 });
-
-        cards.forEach((card) => observer.observe(card));
-
-        return () => observer.disconnect();
-    }, [filtroActivo, language]);
 
     // Detecta qué card está visible en el carrusel mobile para resaltar el dot activo
     useEffect(() => {
@@ -124,6 +103,8 @@ const Proyectos = () => {
         const limiteCaracteres = isFeatured ? 220 : 120;
         const esTextoLargo = proyecto.descripcion.length > limiteCaracteres;
         const mostrarTodo = expandidos[proyecto.titulo];
+        // En trabajos para clientes el enlace es al sitio real, no a una demo
+        const textoDemo = traducir(proyecto.tipo === 'laboral' ? 'proyectos.visitarWeb' : 'proyectos.verDemo');
 
         return (
             <div 
@@ -139,7 +120,7 @@ const Proyectos = () => {
                         loading="lazy"
                     />
                     {proyecto.tipo === "laboral" && (
-                        <span className="badge-laboral">💼 {language === 'es' ? 'Experiencia Laboral' : 'Work Experience'}</span>
+                        <span className="badge-laboral">💼 {traducir('proyectos.experienciaLaboral')}</span>
                     )}
                 </div>
 
@@ -156,9 +137,7 @@ const Proyectos = () => {
                             }
                             {esTextoLargo && (
                                 <button className="btn-leer-mas" onClick={() => toggleLeerMas(proyecto.titulo)}>
-                                    {mostrarTodo 
-                                        ? (language === 'es' ? " Ver menos" : " See less") 
-                                        : (language === 'es' ? " Ver más" : " See more")}
+                                    {traducir(mostrarTodo ? 'proyectos.verMenos' : 'proyectos.verMas')}
                                 </button>
                             )}
                         </p>
@@ -169,7 +148,7 @@ const Proyectos = () => {
 
                         {proyecto.referencia && (
                             <p className="card-referencia">
-                                {language === 'es' ? 'Referencia: ' : 'Reference: '}
+                                {traducir('proyectos.referencia')}
                                 <strong>{proyecto.referencia.Nombre}</strong> ({proyecto.referencia.Puesto})
                             </p>
                         )}
@@ -178,13 +157,13 @@ const Proyectos = () => {
                     <div className="card-footer">
                         {proyecto.video && (
                             <a href={proyecto.video} target="_blank" rel="noopener noreferrer" className="btn-action btn-video">
-                                {language === 'es' ? 'Ver Video' : 'Watch Video'}
+                                {traducir('proyectos.verVideo')}
                                 <img src={youtubeIcon} alt="YouTube" className="tech-icon-cta" />
                             </a>
                         )}
                         {proyecto.repo && (
                             <a href={proyecto.repo} target="_blank" rel="noopener noreferrer" className="btn-action btn-repo">
-                                {language === 'es' ? 'Código' : 'Code'} 
+                                {traducir('proyectos.codigo')}
                                 <img src={githubIcon} alt="GitHub" className="tech-icon-cta" />
                             </a>
                         )}
@@ -194,9 +173,9 @@ const Proyectos = () => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="btn-action btn-demo"
-                                aria-label={`${language === 'es' ? (proyecto.tipo === 'laboral' ? 'Visitar Web' : 'Ver Demo') : 'Live Demo'}: ${proyecto.titulo}`}
+                                aria-label={`${textoDemo}: ${proyecto.titulo}`}
                             >
-                                {language === 'es' ? (proyecto.tipo === 'laboral' ? 'Visitar Web' : 'Ver Demo') : 'Live Demo'}
+                                {textoDemo}
                                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16">
                                     <path fillRule="evenodd" d="M8.636 3.5a.5.5 0 0 0-.5-.5H1.5A1.5 1.5 0 0 0 0 4.5v10A1.5 1.5 0 0 0 1.5 16h10a1.5 1.5 0 0 0 1.5-1.5V7.864a.5.5 0 0 0-1 0V14.5a.5.5 0 0 1-.5.5h-10a.5.5 0 0 1-.5-.5v-10a.5.5 0 0 1 .5-.5h6.636a.5.5 0 0 0 .5-.5z"/>
                                     <path fillRule="evenodd" d="M16 .5a.5.5 0 0 0-.5-.5h-5a.5.5 0 0 0 0 1h3.793L6.146 9.146a.5.5 0 1 0 .708.708L15 1.707V5.5a.5.5 0 0 0 1 0v-5z"/>
@@ -215,7 +194,7 @@ const Proyectos = () => {
     return (
         <section className="proyectos-seccion" id="proyectos" ref={sectionRef}>
             <div className="proyectos-container">
-                <h2 className="titulo-proyectos">{language === 'es' ? 'Mis Proyectos' : 'My Projects'}</h2>
+                <h2 className="titulo-proyectos">{traducir('proyectos.titulo')}</h2>
                 
                 <div className="descripcion-seccion">
                     <div className="nota-tecnica">
@@ -223,19 +202,19 @@ const Proyectos = () => {
                     </div>
                 </div>
 
-                <div className="filtros-proyectos" role="group" aria-label="Filtros">
+                <div className="filtros-proyectos" role="group" aria-label={traducir('proyectos.filtrosEtiqueta')}>
                     {filtros.map((filtro) => (
                         <button
-                            key={filtro.id}
+                            key={filtro}
                             type="button"
-                            className={`filtro-proyecto ${filtroActivo === filtro.id ? 'activo' : ''}`}
-                            onClick={() => setFiltroActivo(filtro.id)}
+                            className={`filtro-proyecto ${filtroActivo === filtro ? 'activo' : ''}`}
+                            onClick={() => setFiltroActivo(filtro)}
                         >
-                            {language === 'es' ? filtro.es : filtro.en}
+                            {traducir(`proyectos.filtros.${filtro}`)}
                             <span className="filtro-contador">
-                                {filtro.id === 'todos'
+                                {filtro === 'todos'
                                     ? proyectosActuales.length
-                                    : proyectosActuales.filter((p) => p.tipo === filtro.id).length}
+                                    : proyectosActuales.filter((p) => p.tipo === filtro).length}
                             </span>
                         </button>
                     ))}
@@ -243,7 +222,7 @@ const Proyectos = () => {
 
                 {/* AVISO DE SWIPE EXCLUSIVO PARA MOBILE */}
                 <div className="carousel-hint" role="status">
-                    <span>{language === 'es' ? 'Deslizá para explorar los proyectos' : 'Swipe to explore projects'}</span>
+                    <span>{traducir('proyectos.deslizar')}</span>
                     <span className="carousel-hint-icon" aria-hidden="true">→</span>
                 </div>
 
@@ -253,7 +232,7 @@ const Proyectos = () => {
                         <div className="categoria-bloque">
                             {filtroActivo === 'todos' && (
                                 <div className="categoria-header">
-                                    <span className="categoria-subtitulo">💼 {language === 'es' ? 'Experiencia Laboral' : 'Work Experience'}</span>
+                                    <span className="categoria-subtitulo">💼 {traducir('proyectos.experienciaLaboral')}</span>
                                 </div>
                             )}
                             <div className="grid-destacados-horizontal">
@@ -266,7 +245,7 @@ const Proyectos = () => {
                         <div className="categoria-bloque">
                             {filtroActivo === 'todos' && (
                                 <div className="categoria-header">
-                                    <span className="categoria-subtitulo">🛠️ {language === 'es' ? 'Desarrollo Full Stack & Académicos' : 'Full Stack & Academic Projects'}</span>
+                                    <span className="categoria-subtitulo">🛠️ {traducir('proyectos.personales')}</span>
                                 </div>
                             )}
                             <div className="grid-secundaria-tres-columnas">
@@ -290,7 +269,7 @@ const Proyectos = () => {
                     <div
                         className="carousel-dots"
                         role="tablist"
-                        aria-label={language === 'es' ? 'Navegación del carrusel de proyectos' : 'Project carousel navigation'}
+                        aria-label={traducir('proyectos.navegacionCarrusel')}
                     >
                         {proyectosFiltrados.map((_, i) => (
                             <button
@@ -298,7 +277,7 @@ const Proyectos = () => {
                                 type="button"
                                 role="tab"
                                 aria-selected={activeSlide === i}
-                                aria-label={`${language === 'es' ? 'Ir al proyecto' : 'Go to project'} ${i + 1}`}
+                                aria-label={traducir('proyectos.irAlProyecto', { numero: i + 1 })}
                                 className={`carousel-dot ${activeSlide === i ? 'activo' : ''}`}
                                 onClick={() => irASlide(i)}
                             />

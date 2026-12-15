@@ -34,10 +34,10 @@ describe('useChatbot', () => {
         expect(result.current.messages[0].text).toMatch(/Hola/);
     });
 
-    it('expone 5 opciones de conversación en español', () => {
+    it('expone 6 opciones de conversación en español', () => {
         const { result } = renderChatbot();
-        expect(result.current.opciones).toHaveLength(5);
-        expect(result.current.opciones[0].text).toBe('¿Cuáles son sus habilidades?');
+        expect(result.current.opciones).toHaveLength(6);
+        expect(result.current.opciones[0].text).toBe('¿Qué tecnologías maneja?');
     });
 
     it('reinicia la conversación con el saludo en inglés al cambiar de idioma', () => {
@@ -50,7 +50,7 @@ describe('useChatbot', () => {
         expect(result.current.language).toBe('en');
         expect(result.current.messages).toHaveLength(1);
         expect(result.current.messages[0].text).toMatch(/Hi!/);
-        expect(result.current.opciones[0].text).toBe('What are his skills?');
+        expect(result.current.opciones[0].text).toBe('Which technologies does he work with?');
     });
 
     it('al elegir una opción, agrega el mensaje del usuario al toque y la respuesta del bot 800ms después', () => {
@@ -77,6 +77,21 @@ describe('useChatbot', () => {
         });
         expect(result.current.messages).toHaveLength(3);
         expect(result.current.messages[2]).toMatchObject({ sender: 'bot', text: opcion.reply });
+    });
+
+    it('muestra el indicador "escribiendo" solo mientras el bot prepara la respuesta', () => {
+        const { result } = renderChatbot();
+        expect(result.current.isTyping).toBe(false);
+
+        act(() => {
+            result.current.handleOptionClick(result.current.opciones[0]);
+        });
+        expect(result.current.isTyping).toBe(true);
+
+        act(() => {
+            vi.advanceTimersByTime(800);
+        });
+        expect(result.current.isTyping).toBe(false);
     });
 
     it('propaga actionUrl/actionText del bot cuando la opción los tiene (ej: descargar CV)', () => {

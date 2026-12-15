@@ -1,4 +1,9 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import { createContext, useState, useContext, useEffect, useCallback } from 'react';
+import { es } from '../i18n/es';
+import { en } from '../i18n/en';
+import { buscarTraduccion } from '../i18n/buscarTraduccion';
+
+const diccionarios = { es, en };
 
 const LanguageContext = createContext();
 
@@ -13,8 +18,15 @@ export const LanguageProvider = ({ children }) => {
         setLanguage(prev => (prev === 'es' ? 'en' : 'es'));
     };
 
+    // useCallback: la función solo cambia al cambiar de idioma, así los efectos
+    // que la usan como dependencia no se vuelven a ejecutar en cada render.
+    const traducir = useCallback(
+        (clave, variables) => buscarTraduccion(diccionarios[language], clave, variables),
+        [language]
+    );
+
     return (
-        <LanguageContext.Provider value={{ language, toggleLanguage }}>
+        <LanguageContext.Provider value={{ language, toggleLanguage, traducir }}>
             {children}
         </LanguageContext.Provider>
     );

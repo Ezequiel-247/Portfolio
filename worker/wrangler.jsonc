@@ -1,0 +1,36 @@
+// Configuración del Worker del agente de IA del portfolio.
+// Documentación: https://developers.cloudflare.com/workers/wrangler/configuration/
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "portfolio-agente-ia",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // Antes de cada `wrangler dev` y `wrangler deploy` se regenera el conocimiento
+  // a partir de los datos del portfolio (una sola fuente de verdad).
+  "build": {
+    "command": "npm run conocimiento",
+    "watch_dir": ["../src/data", "../src/i18n"]
+  },
+
+  // Variables públicas. En desarrollo local, .dev.vars las reemplaza.
+  "vars": {
+    "ORIGENES_PERMITIDOS": "https://portfolio-ezequiel-qzz0.onrender.com",
+    "GEMINI_MODELO": "gemini-3.8-flash",
+    "GEMINI_NIVEL_RAZONAMIENTO": "LOW"
+  },
+
+  // La API key se carga con: npx wrangler secret put GEMINI_API_KEY
+  "secrets": {
+    "required": ["GEMINI_API_KEY"]
+  },
+
+  // Rate limiting por visitante: 10 mensajes por minuto (el período solo puede ser 10 o 60 segundos).
+  "ratelimits": [
+    {
+      "name": "LIMITE_POR_VISITANTE",
+      "namespace_id": "2470",
+      "simple": { "limit": 10, "period": 60 }
+    }
+  ]
+}

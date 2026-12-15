@@ -9,13 +9,16 @@ import { certificados } from '../data/certificados';
 import { useLanguage } from '../context/LanguageContext';
 import '../style/Educacion.css';
 import DescargarCV from './DescargarCV';
+import { useReveal } from '../hooks/useReveal';
 
 const Main = () =>{
-    const { language } = useLanguage();
+    const { language, traducir } = useLanguage();
     const [certificadoSeleccionado, setCertificadoSeleccionado] = useState(null);
     const certificadoTriggerRef = useRef(null);
     const certificadoCloseRef = useRef(null);
-    
+    // Las cards de estudios y certificados se revelan al entrar en pantalla
+    const educacionRef = useReveal('.reveal-item', language);
+
     const textosActuales = textoSobreMi[language];
     const estudiosActuales = estudios[language] || estudios;
     const certificadosActuales = certificados[language] || certificados;
@@ -54,12 +57,12 @@ const Main = () =>{
                         <img className="perfil-img" src={perfilImg} alt="Ezequiel Ortiz" fetchPriority="high" />
                     </div>
                     <div className="redes-container">
-                        <p className="redes-titulo">{language === 'es' ? 'Mis redes sociales:' : 'My social networks:'}</p>
+                        <p className="redes-titulo">{traducir('main.redesTitulo')}</p>
                         <div className="redes-sociales-hero">
-                            <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer" title={language === 'es' ? 'Mi LinkedIn' : 'My LinkedIn'}>
+                            <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer" title={traducir('redes.miLinkedin')}>
                                 <img className='icono' src={linkedinIcon} alt="LinkedIn"/>
                             </a>
-                            <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer" title={language === 'es' ? 'Mi GitHub' : 'My GitHub'}>
+                            <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer" title={traducir('redes.miGithub')}>
                                 <img className='icono' src={githubIcon} alt="GitHub"/>
                             </a>
                         </div>
@@ -83,20 +86,24 @@ const Main = () =>{
                         <a
                             href="#proyectos"
                             className="btn btn-secondary"
-                            title={language === 'es' ? 'Ver mis proyectos' : 'View my projects'}
+                            title={traducir('main.verProyectosTitulo')}
                         >
-                            {language === 'es' ? 'Ver Proyectos' : 'View Projects'}
+                            {traducir('main.verProyectos')}
                         </a>
                     </div>
                 </div>
             </section>
 
-            <section className="educacion-seccion" id="educacion">
+            <section className="educacion-seccion" id="educacion" ref={educacionRef}>
                 <div className="educacion-container">
-                    <h2 className="titulo-seccion">{language === 'es' ? 'Educación' : 'Education'}</h2>
+                    <h2 className="titulo-seccion">{traducir('main.educacion')}</h2>
                     <div className="education-grid"> {/* Changed to education-grid */}
                         {estudiosActuales.map((estudio, index) => (
-                            <div key={index} className="education-card">
+                            <div
+                                key={index}
+                                className="education-card reveal-item"
+                                style={{ '--reveal-i': index }}
+                            >
                                 <h3>{estudio.titulo}</h3>
                                 <div className="institucion-container">
                                     {estudio.logo && <img src={estudio.logo} alt={`Logo ${estudio.institucion}`} className="institucion-logo" loading="lazy" />}
@@ -117,10 +124,10 @@ const Main = () =>{
                                         onClick={(event) => abrirCertificado(
                                             event,
                                             estudio.certificado,
-                                            language === 'es' ? 'Constancia de título en trámite' : 'Degree processing certificate'
+                                            traducir('main.constanciaTitulo')
                                         )}
                                     >
-                                        {language === 'es' ? 'Ver constancia de título en trámite' : 'View degree processing certificate'}
+                                        {traducir('main.verConstancia')}
                                     </button>
                                 )}
                             </div>
@@ -128,11 +135,15 @@ const Main = () =>{
                     </div>
                     <div className="certificates-section">
                         <h3 className="certificates-title">
-                            {language === 'es' ? 'Certificaciones' : 'Certifications'}
+                            {traducir('main.certificaciones')}
                         </h3>
                         <div className="certificate-grid">
-                            {certificadosActuales.map((certificado) => (
-                                <article className="certificate-card" key={certificado.titulo}>
+                            {certificadosActuales.map((certificado, index) => (
+                                <article
+                                    className="certificate-card reveal-item"
+                                    key={certificado.titulo}
+                                    style={{ '--reveal-i': index }}
+                                >
                                     <div className="certificate-details">
                                         <h4>{certificado.titulo}</h4>
                                         <p className="certificate-institution">{certificado.institucion}</p>
@@ -146,19 +157,19 @@ const Main = () =>{
                                             aria-haspopup="dialog"
                                             onClick={(event) => abrirCertificado(event, certificado.imagen, certificado.titulo)}
                                         >
-                                            {language === 'es' ? 'Ver certificado' : 'View certificate'}
+                                            {traducir('main.verCertificado')}
                                         </button>
                                     </div>
                                     <button
                                         type="button"
                                         className="certificate-preview"
                                         aria-haspopup="dialog"
-                                        aria-label={language === 'es' ? `Ver certificado completo: ${certificado.titulo}` : `View full certificate: ${certificado.titulo}`}
+                                        aria-label={traducir('main.verCertificadoCompleto', { titulo: certificado.titulo })}
                                         onClick={(event) => abrirCertificado(event, certificado.imagen, certificado.titulo)}
                                     >
                                         <img
                                             src={certificado.miniatura || certificado.imagen}
-                                            alt={language === 'es' ? `Certificado: ${certificado.titulo}` : `Certificate: ${certificado.titulo}`}
+                                            alt={traducir('main.certificadoAlt', { titulo: certificado.titulo })}
                                             width="940"
                                             height="702"
                                             loading="lazy"
@@ -191,7 +202,7 @@ const Main = () =>{
                                     className="degree-certificate-close"
                                     onClick={() => setCertificadoSeleccionado(null)}
                                 >
-                                    {language === 'es' ? 'Volver al portfolio' : 'Back to portfolio'}
+                                    {traducir('main.volverAlPortfolio')}
                                 </button>
                             </div>
                             <img

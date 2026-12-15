@@ -2,11 +2,14 @@ import { useEffect, useMemo, useState } from 'react';
 import { iconos, iconosMaterialSymbols, allSkills } from '../data/proyectos';
 import '../style/Habilidades.css';
 import { useLanguage } from '../context/LanguageContext';
+import { useReveal } from '../hooks/useReveal';
 
 const Habilidades = () => {
-    const { language } = useLanguage();
+    const { language, traducir } = useLanguage();
     const [categoriaActiva, setCategoriaActiva] = useState('all');
     const [categoriasExpandidas, setCategoriasExpandidas] = useState({});
+    // Las columnas se revelan al entrar en pantalla; al filtrar aparecen columnas nuevas
+    const seccionRef = useReveal('.reveal-item', `${categoriaActiva}-${language}`);
 
     // Agrupamos las habilidades por categoría para crear las columnas
     const skillsByCategory = useMemo(() => {
@@ -25,26 +28,8 @@ const Habilidades = () => {
         return categories;
     }, []);
 
-    // Información de traducción y los íconos de cabecera
-    const categoryInfo = {
-        es: {
-            "Frontend": { title: "Frontend" },
-            "Backend": { title: "Backend" },
-            "Tools": { title: "Herramientas" }
-        },
-        en: {
-            "Frontend": { title: "Frontend" },
-            "Backend": { title: "Backend" },
-            "Tools": { title: "Tools" }
-        }
-    };
-
-    const categoriasFiltro = [
-        { id: 'all', es: 'Todas', en: 'All' },
-        { id: 'Frontend', es: 'Frontend', en: 'Frontend' },
-        { id: 'Backend', es: 'Backend', en: 'Backend' },
-        { id: 'Tools', es: 'Herramientas', en: 'Tools' }
-    ];
+    // Los nombres visibles de cada categoría salen de habilidades.categorias en el diccionario
+    const categoriasFiltro = ['all', 'Frontend', 'Backend', 'Tools'];
 
     const categoriasVisibles = categoriaActiva === 'all'
         ? Object.entries(skillsByCategory)
@@ -59,30 +44,35 @@ const Habilidades = () => {
     }, [language]);
 
     return (
-        <section className="habilidades-seccion" id="habilidades" aria-labelledby="habilidades-titulo">
+        <section className="habilidades-seccion" id="habilidades" aria-labelledby="habilidades-titulo" ref={seccionRef}>
             <div className="habilidades-container">
-                <h2 id="habilidades-titulo" className="titulo-seccion">{language === 'es' ? 'Stack Tecnológico' : 'Tech Stack'}</h2>
+                <h2 id="habilidades-titulo" className="titulo-seccion">{traducir('habilidades.titulo')}</h2>
 
-                <div className="filtros-stack" role="group" aria-label={language === 'es' ? 'Filtrar stack tecnológico' : 'Filter tech stack'}>
+                <div className="filtros-stack" role="group" aria-label={traducir('habilidades.filtrar')}>
                     {categoriasFiltro.map((filtro) => (
                         <button
-                            key={filtro.id}
+                            key={filtro}
                             type="button"
-                            className={`filtro-stack ${categoriaActiva === filtro.id ? 'activo' : ''}`}
-                            aria-pressed={categoriaActiva === filtro.id}
-                            onClick={() => setCategoriaActiva(filtro.id)}
+                            className={`filtro-stack ${categoriaActiva === filtro ? 'activo' : ''}`}
+                            aria-pressed={categoriaActiva === filtro}
+                            onClick={() => setCategoriaActiva(filtro)}
                         >
-                            {language === 'es' ? filtro.es : filtro.en}
+                            {traducir(`habilidades.categorias.${filtro}`)}
                         </button>
                     ))}
                 </div>
                 
                 <ul className="tech-stack-grid">
-                    {categoriasVisibles.map(([category, skills]) => (
-                        <li key={category} className="tech-category-group">
+                    {categoriasVisibles.map(([category, skills], index) => (
+                        <li
+                            key={category}
+                            className="tech-category-group reveal-item"
+                            // --reveal-i escalona la entrada de cada columna
+                            style={{ '--reveal-i': index }}
+                        >
                             <div className="tech-category-header">
                                 <h3 className="tech-category-title">
-                                    {categoryInfo[language][category]?.title || category}
+                                    {traducir(`habilidades.categorias.${category}`)}
                                 </h3>
                             </div>
                             
@@ -121,8 +111,8 @@ const Habilidades = () => {
                                     aria-expanded={Boolean(categoriasExpandidas[category])}
                                 >
                                     {categoriasExpandidas[category]
-                                        ? (language === 'es' ? 'Ver menos' : 'Show less')
-                                        : (language === 'es' ? `Ver más (${skills.length - 4})` : `Show more (${skills.length - 4})`)}
+                                        ? traducir('habilidades.verMenos')
+                                        : traducir('habilidades.verMas', { cantidad: skills.length - 4 })}
                                     <span aria-hidden="true">{categoriasExpandidas[category] ? '↑' : '↓'}</span>
                                 </button>
                             )}

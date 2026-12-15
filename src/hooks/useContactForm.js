@@ -28,7 +28,7 @@ const guardarUltimoEnvio = () => {
 };
 
 export const useContactForm = () => {
-    const { language } = useLanguage();
+    const { traducir } = useLanguage();
     
     const [estado, setEstado] = useState({
         enviando: false,
@@ -54,7 +54,7 @@ export const useContactForm = () => {
         const restante = COOLDOWN_MS - (Date.now() - leerUltimoEnvio());
         if (restante > 0) {
             const segundos = Math.ceil(restante / 1000);
-            setEstado({ enviando: false, enviado: false, error: language === 'es' ? `Ya enviaste un mensaje. Esperá ${segundos} segundos para enviar otro.` : `You already sent a message. Please wait ${segundos} seconds before sending another one.` });
+            setEstado({ enviando: false, enviado: false, error: traducir('contacto.errores.esperar', { segundos }) });
             return;
         }
 
@@ -63,19 +63,19 @@ export const useContactForm = () => {
         // 1. Validación de formato (permite "+alias", y TLDs modernos de más de 6 caracteres)
         const emailRegex = /^[a-zA-Z0-9._+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,24}$/;
         if (!emailRegex.test(email)) {
-            setEstado({ enviando: false, enviado: false, error: language === 'es' ? "Por favor, ingresa un email válido." : "Please enter a valid email." });
+            setEstado({ enviando: false, enviado: false, error: traducir('contacto.errores.emailInvalido') });
             return;
         }
 
         // 2. Validación de longitud
         if (email.split('@')[0].length < 3) {
-            setEstado({ enviando: false, enviado: false, error: language === 'es' ? "El nombre de usuario del correo es muy corto." : "The email username is too short." });
+            setEstado({ enviando: false, enviado: false, error: traducir('contacto.errores.emailCorto') });
             return;
         }
 
         // 3. Validación de reCAPTCHA (el token viaja dentro del propio form como g-recaptcha-response)
         if (!window.grecaptcha || !window.grecaptcha.getResponse()) {
-            setEstado({ enviando: false, enviado: false, error: language === 'es' ? "Por favor, completa la verificación reCAPTCHA." : "Please complete the reCAPTCHA verification." });
+            setEstado({ enviando: false, enviado: false, error: traducir('contacto.errores.recaptcha') });
             return;
         }
 
@@ -100,12 +100,12 @@ export const useContactForm = () => {
                 emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, { email }, EMAILJS_PUBLIC_KEY).catch(err => console.error('Error al enviar el auto-reply:', err));
             } else {
                 window.grecaptcha.reset();
-                setEstado({ enviando: false, enviado: false, error: language === 'es' ? "Hubo un error al enviar el mensaje." : "There was an error sending the message." });
+                setEstado({ enviando: false, enviado: false, error: traducir('contacto.errores.envio') });
             }
         } catch (error) {
             console.error("Error al enviar el formulario:", error);
             window.grecaptcha?.reset();
-            setEstado({ enviando: false, enviado: false, error: language === 'es' ? "Error de conexión. Inténtalo más tarde." : "Connection error. Try again later." });
+            setEstado({ enviando: false, enviado: false, error: traducir('contacto.errores.conexion') });
         }
     };
 

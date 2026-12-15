@@ -1,0 +1,6 @@
+# Copiá este archivo como .dev.vars (está en .gitignore) y completá tu clave.
+# La clave se crea gratis en Google AI Studio.
+GEMINI_API_KEY="tu-clave-de-gemini"
+
+# En local se permite el servidor de desarrollo de Vite.
+ORIGENES_PERMITIDOS="http://localhost:5173"

@@ -21,6 +21,48 @@
   }
 }
 
+/* ── ENTRADA DEL INICIO ────────────────────────────────────── */
+/* Al cargar la página, el texto aparece subiendo en cascada:
+   nombre → descripción → botones → redes. Todo dura menos de 1s. */
+.nombre,
+.sobre-mi,
+.botones-container,
+.redes-container {
+  animation: hero-subir 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.nombre            { animation-delay: 0.1s; }
+.sobre-mi          { animation-delay: 0.25s; }
+.botones-container { animation-delay: 0.4s; }
+.redes-container   { animation-delay: 0.55s; }
+
+/* La foto solo hace un leve zoom, sin desvanecerse: es el elemento que
+   mide el LCP (por eso tiene fetchPriority="high") y si arrancara con
+   opacity: 0 el navegador la daría por pintada recién al aparecer. */
+.imagen-container {
+  animation: hero-zoom 0.9s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes hero-subir {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-zoom {
+  from { transform: scale(0.94); }
+  to   { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nombre,
+  .sobre-mi,
+  .botones-container,
+  .redes-container,
+  .imagen-container {
+    animation: none;
+  }
+}
+
 /* Columna izquierda (Foto y redes) */
 .perfil-col-izquierda {
   display: flex;
@@ -198,7 +240,9 @@ body.light-mode .icono {
   font-weight: 600;
   letter-spacing: 0.02em;
   text-decoration: none;
-  transition: all 0.3s ease;
+  transition-property: transform, box-shadow, background-color, color, border-color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
   cursor: pointer;
 }
 

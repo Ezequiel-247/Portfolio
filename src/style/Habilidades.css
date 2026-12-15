@@ -153,7 +153,9 @@ body.light-mode .habilidades-seccion {
   align-items: center; /* Alineación centrada y compacta */
   gap: 12px;
   box-shadow: 0 4px 16px var(--card-shadow);
-  transition: all 0.3s ease;
+  transition-property: transform, border-color, box-shadow, background-color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
 }
 
 .tech-card:hover {
@@ -231,7 +233,9 @@ body.light-mode .tech-card-logo[src*="jinja"] {
   border-radius: 9999px;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  transition: all 0.3s ease;
+  transition-property: border-color, color, background-color;
+  transition-duration: 0.3s;
+  transition-timing-function: ease;
 }
 
 body.light-mode .tech-tag-pill {
