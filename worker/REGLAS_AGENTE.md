@@ -109,8 +109,13 @@ Valores iniciales, a ajustar con las evals y con los límites reales del plan gr
 
 ## 9. Respaldo (fallback)
 
-- Ante cupo agotado, demora, error o respuesta bloqueada, el frontend usa las **respuestas fijas** (`src/i18n`).
-- El fallo se recuerda durante la sesión para no reintentar en cada mensaje.
+Tres niveles: modelo principal → modelo de respaldo → respuestas fijas (`src/i18n`).
+
+- **Worker:** ante `cupo_agotado` (429) o `sobrecargado` (503) prueba una vez con el modelo de respaldo. Ante `bloqueado`, `demora` o `error` no lo prueba y responde 503 directamente.
+- **Frontend**, según el `motivo` del 503:
+  - `bloqueado`: el problema es la pregunta, no la IA. Mostrar "No puedo responder eso, pero podés preguntarme sobre…" con los botones de preguntas fijas. **La IA sigue activa** para el próximo mensaje.
+  - `cupo_agotado`, `sobrecargado`, `demora`, `error`, o la red falló: el problema es la IA. Mostrar los botones de preguntas fijas y **no volver a llamar a la IA en lo que queda de la visita**, para no hacer esperar 8 s en cada mensaje.
+  - `limite_usuario` (429 del Worker): el visitante mandó demasiados mensajes. Avisarle que espere un minuto; no desactivar la IA.
 
 ## 10. Marca de fuera de tema (opcional)
 
@@ -159,7 +164,7 @@ La seguridad no depende de que el modelo obedezca:
 Agregar acá lo que se vaya ocurriendo, y moverlo a la sección que corresponda cuando se decida.
 
 - [x] ~~Revisar la documentación de Gemini y Cloudflare Workers~~ → Workers gratis: 100.000 pedidos/día y 10 ms de CPU por pedido. Gemini: la documentación no publica los números del plan gratis; se ven en AI Studio.
-- [ ] Probar la primera llamada real: confirmar `gemini-3.8-flash` y `thinkingLevel` (ver worker/README.md).
+- [x] Probar la primera llamada real: `gemini-3.8-flash` era demasiado lento en el plan gratis. Se usa `gemini-3.5-flash-lite` (MINIMAL) como principal y `gemini-4-hydrogen` (LOW) como respaldo ante 429 o 503. Los 12 casos de prueba de la sección 12 dan bien.
 - [x] ~~SDK o REST~~ → REST con `fetch`, sin dependencias.
 - [x] ~~Número del rate limiting~~ → 10 mensajes por minuto por IP.
 - [ ] Subir el estado del tema (`useTheme`) y del certificado abierto (`Main.jsx`) a un contexto compartido para que el chatbot pueda controlarlos. *(Confirmado; se hace al implementar las herramientas.)*

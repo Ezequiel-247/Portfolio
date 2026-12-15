@@ -22,8 +22,13 @@ export const MODELO = {
     tiempoMaximoMs: 8000,
     // Incluye los tokens de razonamiento: si es muy bajo, la respuesta se corta.
     tokensMaximosRespuesta: 2048,
-    modeloPorDefecto: 'gemini-3.8-flash',
-    nivelRazonamientoPorDefecto: 'LOW',
+    // Principal: el más rápido del plan gratis y casi sin razonamiento (gasta menos cupo).
+    modeloPorDefecto: 'gemini-3.5-flash-lite',
+    nivelRazonamientoPorDefecto: 'MINIMAL',
+    // Respaldo: se usa solo si el principal responde 429 (sin cupo) o 503 (saturado).
+    // Cada modelo tiene su propio cupo gratis, así que el respaldo también suma capacidad.
+    modeloRespaldoPorDefecto: 'gemini-4-hydrogen',
+    nivelRazonamientoRespaldoPorDefecto: 'LOW',
 };
 
 export const CACHE = {

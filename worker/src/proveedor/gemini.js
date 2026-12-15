@@ -93,15 +93,33 @@ export function esCupoAgotado(estado) {
 }
 
 /**
+ * Propósito: saber si un estado HTTP indica que el modelo está saturado en ese momento.
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - estado: código HTTP de la respuesta.
+ * Retorna: true si es 503 (servicio no disponible por sobrecarga).
+ * Subtarea reutilizada en: obtenerMotivoPorEstadoHttp.
+ */
+export function esModeloSobrecargado(estado) {
+    const sobrecargado = estado === 503;
+    return sobrecargado;
+}
+
+/**
  * Propósito: traducir un estado HTTP de error de Gemini a un motivo propio.
  * Precondiciones: `estado` no es 2xx.
  * Parámetros:
  *   - estado: código HTTP de la respuesta.
- * Retorna: 'cupo_agotado' si es 429; 'error' en cualquier otro caso.
+ * Retorna: 'cupo_agotado' si es 429; 'sobrecargado' si es 503; 'error' en cualquier otro caso.
  * Subtarea reutilizada en: consultarModelo.
  */
 export function obtenerMotivoPorEstadoHttp(estado) {
-    const motivo = esCupoAgotado(estado) ? 'cupo_agotado' : 'error';
+    let motivo = 'error';
+    if (esCupoAgotado(estado)) {
+        motivo = 'cupo_agotado';
+    } else if (esModeloSobrecargado(estado)) {
+        motivo = 'sobrecargado';
+    }
     return motivo;
 }
 
@@ -225,7 +243,7 @@ export function interpretarRespuestaGemini(datos) {
  *   - consulta: { apiKey, modelo, nivelRazonamiento, instruccionSistema, historial, mensaje }.
  *   - fetchImpl: función fetch a usar (se reemplaza en los tests).
  * Retorna: Promise con { ok: true, salida: { texto, acciones, fueraDeTema } }
- *   o { ok: false, motivo: 'cupo_agotado' | 'demora' | 'bloqueado' | 'error' }.
+ *   o { ok: false, motivo: 'cupo_agotado' | 'sobrecargado' | 'demora' | 'bloqueado' | 'error' }.
  * Nunca lanza excepciones: cualquier falla se convierte en un motivo.
  */
 export async function consultarModelo(consulta, fetchImpl = fetch) {

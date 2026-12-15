@@ -104,6 +104,11 @@ describe('consultarModelo', () => {
         expect(resultado).toEqual({ ok: false, motivo: 'cupo_agotado' });
     });
 
+    it('503 se traduce en sobrecargado', async () => {
+        const resultado = await consultarModelo(consultaBase, crearFetchFalso(503, { error: {} }));
+        expect(resultado).toEqual({ ok: false, motivo: 'sobrecargado' });
+    });
+
     it('otros errores HTTP se traducen en error', async () => {
         const resultado = await consultarModelo(consultaBase, crearFetchFalso(500, { error: {} }));
         expect(resultado).toEqual({ ok: false, motivo: 'error' });

@@ -3,6 +3,7 @@
 import conocimiento from '../generado/conocimiento.json';
 import { MODELO } from './config.js';
 import { manejarPedido } from './http/manejarPedido.js';
+import { consultarConRespaldo } from './proveedor/consultarConRespaldo.js';
 import { consultarModelo } from './proveedor/gemini.js';
 import { estaDefinido, tieneContenido } from './utilidades/condiciones.js';
 
@@ -25,11 +26,26 @@ export function hayCacheDisponible() {
  *   - valor: valor leído de `env` (puede faltar).
  *   - porDefecto: valor a usar si falta.
  * Retorna: `valor` si tiene contenido; si no, `porDefecto`.
- * Subtarea reutilizada en: crearDependencias (modelo y nivel de razonamiento).
+ * Subtarea reutilizada en: crearDependencias (modelo y nivel de razonamiento, principal y respaldo).
  */
 export function elegirConfiguracion(valor, porDefecto) {
     const elegido = tieneContenido(valor) ? valor : porDefecto;
     return elegido;
+}
+
+/**
+ * Propósito: crear la función que consulta a un modelo concreto de Gemini.
+ * Precondiciones: ninguna (si falta la API key, consultarModelo devuelve un error sin lanzar).
+ * Parámetros:
+ *   - apiKey: la clave de Gemini.
+ *   - modelo: nombre del modelo.
+ *   - nivelRazonamiento: thinkingLevel a usar con ese modelo.
+ * Retorna: función (consulta) => Promise con el resultado de consultarModelo.
+ * Subtarea reutilizada en: crearDependencias (modelo principal y de respaldo).
+ */
+export function crearConsultaDeModelo(apiKey, modelo, nivelRazonamiento) {
+    const consultar = (consulta) => consultarModelo({ ...consulta, apiKey, modelo, nivelRazonamiento });
+    return consultar;
 }
 
 /**
@@ -40,14 +56,19 @@ export function elegirConfiguracion(valor, porDefecto) {
  * Retorna: { conocimiento, consultar, almacenCache, limitador }.
  */
 export function crearDependencias(env) {
+    const consultarPrincipal = crearConsultaDeModelo(
+        env.GEMINI_API_KEY,
+        elegirConfiguracion(env.GEMINI_MODELO, MODELO.modeloPorDefecto),
+        elegirConfiguracion(env.GEMINI_NIVEL_RAZONAMIENTO, MODELO.nivelRazonamientoPorDefecto),
+    );
+    const consultarRespaldo = crearConsultaDeModelo(
+        env.GEMINI_API_KEY,
+        elegirConfiguracion(env.GEMINI_MODELO_RESPALDO, MODELO.modeloRespaldoPorDefecto),
+        elegirConfiguracion(env.GEMINI_NIVEL_RAZONAMIENTO_RESPALDO, MODELO.nivelRazonamientoRespaldoPorDefecto),
+    );
     const dependencias = {
         conocimiento,
-        consultar: (consulta) => consultarModelo({
-            ...consulta,
-            apiKey: env.GEMINI_API_KEY,
-            modelo: elegirConfiguracion(env.GEMINI_MODELO, MODELO.modeloPorDefecto),
-            nivelRazonamiento: elegirConfiguracion(env.GEMINI_NIVEL_RAZONAMIENTO, MODELO.nivelRazonamientoPorDefecto),
-        }),
+        consultar: (consulta) => consultarConRespaldo(consulta, consultarPrincipal, consultarRespaldo),
         almacenCache: hayCacheDisponible() ? caches.default : undefined,
         limitador: env.LIMITE_POR_VISITANTE,
     };

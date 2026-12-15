@@ -51,7 +51,7 @@ El historial es opcional: hasta 10 mensajes.
 | 404 | `ruta_inexistente` | — |
 | 405 | `metodo_no_permitido` | — |
 | 429 | `limite_usuario` | Usa las respuestas fijas |
-| 503 | `cupo_agotado`, `demora`, `bloqueado`, `error` | Usa las respuestas fijas |
+| 503 | `cupo_agotado`, `sobrecargado`, `demora`, `bloqueado`, `error` | Usa las respuestas fijas |
 
 ## Conocimiento: una sola fuente de verdad
 
@@ -100,9 +100,9 @@ Correrlo antes de cada commit: `npm run revisar && npm test`.
 - **Las preguntas fijas usan el texto del servidor y van sin historial**: así la respuesta cacheada sirve para cualquier visitante y nadie puede "envenenar" la caché.
 - **Las acciones se validan dos veces**: acá contra el catálogo y de nuevo en el frontend. No existe ninguna acción sobre el formulario de contacto.
 - **Rate limiting que deja pasar si falla**: un problema del limitador no debe dejar sin chat a todos.
+- **Tres niveles de respaldo**: modelo principal (`gemini-3.5-flash-lite`) → modelo de respaldo (`gemini-4-hydrogen`, solo si el principal responde 429 o 503) → respuestas fijas del frontend. Cada modelo tiene su propio cupo gratis. Se eligieron midiendo: `gemini-3.8-flash` tardaba de 30 a 150 s en el plan gratis y agotó el cupo enseguida; estos dos responden en 1 a 6 s.
 
-## Pendiente de verificar con la primera llamada real
+## Pendiente de verificar al publicar
 
-- El campo `thinkingConfig.thinkingLevel` y el modelo `gemini-3.8-flash` salen de la documentación actual, pero no se probaron contra la API real. Si Gemini responde 400, revisar esos dos valores (`GEMINI_MODELO` y `GEMINI_NIVEL_RAZONAMIENTO` en `wrangler.jsonc`).
 - La Cache API puede no funcionar en subdominios `*.workers.dev`. Si no funciona, el chat sigue andando: solo se pierde el ahorro de cupo.
 - Confirmar que el binding de rate limiting está disponible en el plan gratis (el build lo reconoce, falta verlo publicado).
