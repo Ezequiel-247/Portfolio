@@ -1,7 +1,8 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import '../style/Chatbot.css';
 import { useChatbot } from '../hooks/useChatbot';
 import { useLanguage } from '../context/LanguageContext';
+import { AGENTE } from '../agente/config';
 
 const Chatbot = () => {
     const { traducir } = useLanguage();
@@ -14,8 +15,25 @@ const Chatbot = () => {
         messages,
         isTyping,
         opciones,
-        handleOptionClick 
+        handleOptionClick,
+        enviarMensaje,
+        iaDisponible,
+        conversacionIniciada
     } = useChatbot();
+    // Lo que el usuario está escribiendo en el campo de texto
+    const [texto, setTexto] = useState('');
+    // Panel de preguntas sugeridas, plegado una vez que empieza la conversación
+    const [sugerenciasAbiertas, setSugerenciasAbiertas] = useState(false);
+    // Sin IA las opciones son la única forma de seguir: entonces nunca se pliegan
+    const puedePlegarOpciones = conversacionIniciada && iaDisponible;
+    const mostrarOpciones = !puedePlegarOpciones || sugerenciasAbiertas;
+
+    const enviar = (event) => {
+        event.preventDefault();
+        enviarMensaje(texto);
+        setTexto('');
+        setSugerenciasAbiertas(false);
+    };
 
     // Ref para apuntar al final del contenedor de mensajes
     const messagesEndRef = useRef(null);
@@ -112,19 +130,22 @@ const Chatbot = () => {
                                 className={`chatbot-message ${msg.sender === 'user' ? 'chatbot-message--user' : 'chatbot-message--bot'}`}
                             >
                                 {msg.text}
-                                {msg.actionUrl && (
+                                {/* Botones de la respuesta: enlaces de las respuestas fijas o acciones de la IA
+                                    que necesitan un clic (descargar el CV, ir a una sección en el celular) */}
+                                {msg.botones.map((boton) => (
                                     <a
-                                        href={msg.actionUrl}
+                                        key={boton.href}
+                                        href={boton.href}
                                         // Si el link tiene ".pdf", le indicamos al navegador que lo descargue en lugar de redireccionar
-                                        download={msg.actionUrl.includes('.pdf') ? true : undefined}
-                                        target={msg.actionUrl.startsWith('http') ? '_blank' : undefined}
-                                        rel={msg.actionUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                                        download={boton.href.includes('.pdf') ? true : undefined}
+                                        target={boton.href.startsWith('http') ? '_blank' : undefined}
+                                        rel={boton.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                                         onClick={() => setIsOpen(false)}
                                         className="chatbot-message-action"
                                     >
-                                        {msg.actionText}
+                                        {boton.texto ?? traducir(boton.clave)}
                                     </a>
-                                )}
+                                ))}
                             </div>
                         ))}
                         {isTyping && (
@@ -140,11 +161,33 @@ const Chatbot = () => {
                         <div ref={messagesEndRef} />
                     </div>
 
-                    <div className="chatbot-options">
+                    {/* Con la conversación empezada (y la IA activa), las opciones se pliegan
+                        detrás de un botón para dejarle el lugar a los mensajes */}
+                    {puedePlegarOpciones && (
+                        <button
+                            type="button"
+                            className="chatbot-sugerencias-toggle"
+                            onClick={() => setSugerenciasAbiertas((abiertas) => !abiertas)}
+                            aria-expanded={sugerenciasAbiertas}
+                            aria-controls="chatbot-opciones"
+                        >
+                            <span className="material-symbols-outlined" aria-hidden="true">lightbulb</span>
+                            {traducir('chatbot.sugerencias')}
+                            <span
+                                className={`material-symbols-outlined chatbot-sugerencias-flecha ${sugerenciasAbiertas ? 'chatbot-sugerencias-flecha--abierta' : ''}`}
+                                aria-hidden="true"
+                            >
+                                expand_more
+                            </span>
+                        </button>
+                    )}
+                    {mostrarOpciones && (
+                    <div className="chatbot-options" id="chatbot-opciones">
                         {opciones.map((opt, idx) => (
-                            <button 
+                            <button
                                 key={idx}
-                                onClick={() => handleOptionClick(opt)}
+                                onClick={() => { setSugerenciasAbiertas(false); handleOptionClick(opt, idx); }}
+                                disabled={isTyping}
                                 className="chatbot-option-btn"
                                 // --i escalona la entrada de cada opción (efecto cascada)
                                 style={{ '--i': idx }}
@@ -153,6 +196,30 @@ const Chatbot = () => {
                             </button>
                         ))}
                     </div>
+                    )}
+
+                    <form className="chatbot-form" onSubmit={enviar}>
+                        <input
+                            type="text"
+                            className="chatbot-input"
+                            value={texto}
+                            onChange={(event) => setTexto(event.target.value)}
+                            maxLength={AGENTE.largoMaximoMensaje}
+                            disabled={!iaDisponible}
+                            placeholder={traducir(iaDisponible ? 'chatbot.placeholder' : 'chatbot.placeholderSinIA')}
+                            aria-label={traducir('chatbot.placeholder')}
+                        />
+                        <button
+                            type="submit"
+                            className="chatbot-send-btn"
+                            disabled={!iaDisponible || isTyping}
+                            aria-label={traducir('chatbot.enviar')}
+                            title={traducir('chatbot.enviar')}
+                        >
+                            <span className="material-symbols-outlined" aria-hidden="true">send</span>
+                        </button>
+                    </form>
+                    {iaDisponible && <p className="chatbot-aviso-ia">{traducir('chatbot.avisoIA')}</p>}
                 </div>
             )}
         </div>

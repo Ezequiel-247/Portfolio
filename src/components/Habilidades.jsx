@@ -2,11 +2,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { iconos, iconosMaterialSymbols, allSkills } from '../data/proyectos';
 import '../style/Habilidades.css';
 import { useLanguage } from '../context/LanguageContext';
+import { usePagina } from '../context/PaginaContext';
 import { useReveal } from '../hooks/useReveal';
 
 const Habilidades = () => {
     const { language, traducir } = useLanguage();
-    const [categoriaActiva, setCategoriaActiva] = useState('all');
+    // El filtro vive en el contexto de la página (el chatbot también puede cambiarlo)
+    const { categoriaHabilidades: categoriaActiva, setCategoriaHabilidades: setCategoriaActiva } = usePagina();
     const [categoriasExpandidas, setCategoriasExpandidas] = useState({});
     // Las columnas se revelan al entrar en pantalla; al filtrar aparecen columnas nuevas
     const seccionRef = useReveal('.reveal-item', `${categoriaActiva}-${language}`);
@@ -41,7 +43,7 @@ const Habilidades = () => {
 
     useEffect(() => {
         setCategoriaActiva('all');
-    }, [language]);
+    }, [language, setCategoriaActiva]);
 
     return (
         <section className="habilidades-seccion" id="habilidades" aria-labelledby="habilidades-titulo" ref={seccionRef}>

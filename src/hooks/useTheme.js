@@ -15,11 +15,20 @@ export const useTheme = () => {
         }
     }, [darkMode]);
 
-    const toggleTheme = () => {
-        const newMode = !darkMode;
-        setDarkMode(newMode);
-        localStorage.setItem('theme', newMode ? 'dark' : 'light');
+    /**
+     * Propósito: poner un tema concreto y recordarlo para la próxima visita.
+     * Precondiciones: ninguna.
+     * Parámetros:
+     *   - oscuro: true para el modo oscuro, false para el claro.
+     * Retorna: nada.
+     * Subtarea reutilizada en: toggleTheme y en el chatbot (acción cambiar_tema).
+     */
+    const definirTema = (oscuro) => {
+        setDarkMode(oscuro);
+        localStorage.setItem('theme', oscuro ? 'dark' : 'light');
     };
 
-    return { darkMode, toggleTheme };
+    const toggleTheme = () => definirTema(!darkMode);
+
+    return { darkMode, toggleTheme, definirTema };
 };

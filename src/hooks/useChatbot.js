@@ -1,41 +1,165 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
+import { usePagina } from '../context/PaginaContext';
+import { certificados } from '../data/certificados';
+import { ejecutarAcciones } from '../agente/acciones';
+import { consultarAgente } from '../agente/clienteAgente';
+import { tieneContenido } from '../agente/condiciones';
+import { AGENTE, URL_AGENTE } from '../agente/config';
+import { construirHistorial } from '../agente/historial';
+import {
+    crearMensajeDelBot,
+    crearMensajeDelUsuario,
+    crearRespuestaDeLaIA,
+    crearRespuestaFija,
+    puedeEnviarMensaje,
+} from '../agente/mensajes';
+import { buscarCertificado, desplazarASeccion, esPantallaGrande } from '../agente/pagina';
+import { debeDesactivarLaIA, desactivarLaIA, elegirAvisoDeFalla, laIaFueDesactivada } from '../agente/respaldo';
 
-export const useChatbot = () => {
-    const { language, traducir } = useLanguage();
+/**
+ * Propósito: manejar la conversación del chatbot. Usa el agente de IA si está disponible
+ *   y, si no, las respuestas fijas de src/i18n (worker/REGLAS_AGENTE.md, sección 9).
+ * Precondiciones: se usa dentro de LanguageProvider y PaginaProvider.
+ * Parámetros:
+ *   - opciones: { consultar, iaConfigurada } (se reemplazan en los tests).
+ * Retorna: el estado y las funciones que necesita Chatbot.jsx.
+ */
+export const useChatbot = ({ consultar = consultarAgente, iaConfigurada = tieneContenido(URL_AGENTE) } = {}) => {
+    const { language, traducir, cambiarIdioma } = useLanguage();
+    const { definirTema, setFiltroProyectos, setCategoriaHabilidades, setCertificadoSeleccionado } = usePagina();
     const [isOpen, setIsOpen] = useState(false);
     const [hasOpened, setHasOpened] = useState(false);
-    // Muestra el indicador "escribiendo..." mientras el bot "prepara" la respuesta
+    // Muestra el indicador "escribiendo..." mientras el bot prepara la respuesta
     const [isTyping, setIsTyping] = useState(false);
-
-    const [messages, setMessages] = useState(() => [{ sender: 'bot', text: traducir('chatbot.saludo') }]);
+    // Se apaga por el resto de la visita si la IA falla (sin cupo, caída, sin conexión...)
+    const [iaDisponible, setIaDisponible] = useState(() => iaConfigurada && !laIaFueDesactivada());
+    const [messages, setMessages] = useState(() => [crearMensajeDelBot(traducir('chatbot.saludo'))]);
+    // Si el idioma lo cambió la IA (acción cambiar_idioma), la conversación sigue en vez de reiniciarse
+    const idiomaCambiadoPorElChat = useRef(false);
 
     // El saludo inicial se congelaba en el idioma activo al montar el componente
     // (Chatbot está siempre montado en App.jsx). Reiniciamos la conversación al
     // cambiar de idioma para evitar mezclar mensajes en español con botones en inglés.
     // `traducir` solo cambia cuando cambia el idioma (useCallback en el contexto).
     useEffect(() => {
-        setMessages([{ sender: 'bot', text: traducir('chatbot.saludo') }]);
+        if (idiomaCambiadoPorElChat.current) {
+            idiomaCambiadoPorElChat.current = false;
+        } else {
+            setMessages([crearMensajeDelBot(traducir('chatbot.saludo'))]);
+        }
     }, [traducir]);
 
-    const handleOptionClick = (option) => {
-        setMessages(prev => [...prev, { sender: 'user', text: option.text }]);
-        setIsTyping(true);
+    /**
+     * Propósito: crear las operaciones sobre la página que pueden ejecutar las acciones de la IA.
+     * Precondiciones: ninguna.
+     * Parámetros: ninguno.
+     * Retorna: los controles que recibe ejecutarAcciones (src/agente/acciones.js).
+     * Subtarea reutilizada en: consultarIA.
+     */
+    const crearControles = () => {
+        const certificadosActuales = certificados[language];
+        const controles = {
+            idsCertificados: certificadosActuales.map((certificado) => certificado.id),
+            esPantallaGrande: esPantallaGrande(),
+            definirTema,
+            cambiarIdioma: (idioma) => {
+                idiomaCambiadoPorElChat.current = idioma !== language;
+                cambiarIdioma(idioma);
+            },
+            irASeccion: desplazarASeccion,
+            filtrarProyectos: setFiltroProyectos,
+            filtrarHabilidades: setCategoriaHabilidades,
+            abrirCertificado: (id) => setCertificadoSeleccionado(buscarCertificado(certificadosActuales, id)),
+        };
+        return controles;
+    };
 
+    /**
+     * Propósito: mandar una pregunta a la IA y mostrar su respuesta, o el respaldo si falla.
+     * Precondiciones: la IA está disponible y no hay otra respuesta en curso.
+     * Parámetros:
+     *   - pregunta: el texto que se muestra como mensaje del usuario.
+     *   - consulta: { mensaje } o { preguntaFija }.
+     *   - opcion: la opción fija elegida (su respuesta es el respaldo), o null si fue texto libre.
+     * Retorna: Promise que termina cuando se muestra la respuesta.
+     * Subtarea reutilizada en: handleOptionClick y enviarMensaje.
+     */
+    const consultarIA = async (pregunta, consulta, opcion) => {
+        const historial = construirHistorial(messages);
+        setMessages((previos) => [...previos, crearMensajeDelUsuario(pregunta)]);
+        setIsTyping(true);
+        const resultado = await consultar({ ...consulta, idioma: language, historial });
+        let respuesta;
+        if (resultado.ok) {
+            respuesta = crearRespuestaDeLaIA(resultado.texto, ejecutarAcciones(resultado.acciones, crearControles()), pregunta);
+        } else {
+            if (debeDesactivarLaIA(resultado.motivo)) {
+                desactivarLaIA();
+                setIaDisponible(false);
+            }
+            respuesta = opcion ? crearRespuestaFija(opcion) : crearMensajeDelBot(traducir(elegirAvisoDeFalla(resultado.motivo)));
+        }
+        setIsTyping(false);
+        setMessages((previos) => [...previos, respuesta]);
+    };
+
+    /**
+     * Propósito: responder una opción con su respuesta fija (sin IA), con una pausa breve
+     *   para que se vea el indicador "escribiendo".
+     * Precondiciones: ninguna.
+     * Parámetros:
+     *   - opcion: { text, reply, actionUrl?, actionText? }.
+     * Retorna: nada.
+     * Subtarea reutilizada en: handleOptionClick.
+     */
+    const responderConRespuestaFija = (opcion) => {
+        setMessages((previos) => [...previos, crearMensajeDelUsuario(opcion.text)]);
+        setIsTyping(true);
         setTimeout(() => {
             setIsTyping(false);
-            setMessages(prev => [...prev, {
-                sender: 'bot',
-                text: option.reply,
-                actionUrl: option.actionUrl,
-                actionText: option.actionText
-            }]);
+            setMessages((previos) => [...previos, crearRespuestaFija(opcion)]);
         }, 800);
+    };
+
+    /**
+     * Propósito: atender el clic en una de las preguntas fijas.
+     * Precondiciones: no hay otra respuesta en curso (el componente deshabilita los botones).
+     * Parámetros:
+     *   - opcion: la opción elegida.
+     *   - indice: su posición en chatbot.opciones (es el número de pregunta fija del Worker).
+     * Retorna: nada.
+     */
+    const handleOptionClick = (opcion, indice) => {
+        if (iaDisponible) {
+            consultarIA(opcion.text, { preguntaFija: indice }, opcion);
+        } else {
+            responderConRespuestaFija(opcion);
+        }
+    };
+
+    /**
+     * Propósito: mandar a la IA una pregunta escrita por el usuario.
+     * Precondiciones: ninguna (si no se puede enviar, no hace nada).
+     * Parámetros:
+     *   - texto: lo que escribió el usuario.
+     * Retorna: nada.
+     */
+    const enviarMensaje = (texto) => {
+        const mensaje = texto.trim().slice(0, AGENTE.largoMaximoMensaje);
+        if (puedeEnviarMensaje({ iaDisponible, escribiendo: isTyping, mensaje })) {
+            consultarIA(mensaje, { mensaje }, null);
+        }
     };
 
     // Preguntas y respuestas del chatbot: viven en los diccionarios (src/i18n)
     const opciones = traducir('chatbot.opciones');
+    // Con la conversación empezada, las opciones se muestran en una sola fila para dejar lugar
+    const conversacionIniciada = messages.length > 1;
 
     // Retornamos todo lo que el componente visual necesite
-    return { language, isOpen, setIsOpen, hasOpened, setHasOpened, messages, isTyping, opciones, handleOptionClick };
+    return {
+        language, isOpen, setIsOpen, hasOpened, setHasOpened, messages, isTyping, opciones,
+        handleOptionClick, enviarMensaje, iaDisponible, conversacionIniciada,
+    };
 };

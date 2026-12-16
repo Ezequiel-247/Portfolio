@@ -18,6 +18,9 @@ export const LanguageProvider = ({ children }) => {
         setLanguage(prev => (prev === 'es' ? 'en' : 'es'));
     };
 
+    // Pone un idioma concreto (lo usa el chatbot con la acción cambiar_idioma).
+    const cambiarIdioma = useCallback((idioma) => setLanguage(idioma), []);
+
     // useCallback: la función solo cambia al cambiar de idioma, así los efectos
     // que la usan como dependencia no se vuelven a ejecutar en cada render.
     const traducir = useCallback(
@@ -26,7 +29,7 @@ export const LanguageProvider = ({ children }) => {
     );
 
     return (
-        <LanguageContext.Provider value={{ language, toggleLanguage, traducir }}>
+        <LanguageContext.Provider value={{ language, toggleLanguage, cambiarIdioma, traducir }}>
             {children}
         </LanguageContext.Provider>
     );

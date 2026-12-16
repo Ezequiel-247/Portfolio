@@ -244,7 +244,7 @@
   animation-delay: calc(0.25s + var(--i, 0) * 70ms);
 }
 
-.chatbot-option-btn:hover {
+.chatbot-option-btn:not(:disabled):hover {
   background: var(--accent-glow);
   border-color: var(--accent-color);
 }
@@ -253,8 +253,109 @@ body.light-mode .chatbot-option-btn {
   background: var(--btn-bg);
 }
 
-body.light-mode .chatbot-option-btn:hover {
+body.light-mode .chatbot-option-btn:not(:disabled):hover {
   background: var(--btn-bg-hover);
+}
+
+/* Mientras el bot responde, las opciones no se pueden elegir */
+.chatbot-option-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Botón "Preguntas sugeridas": con la conversación empezada, despliega las opciones */
+.chatbot-sugerencias-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 15px;
+  border: none;
+  border-top: 1px solid var(--card-border);
+  background: none;
+  color: var(--accent-color);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.chatbot-sugerencias-toggle .material-symbols-outlined {
+  font-size: 1.2rem;
+}
+
+/* La flecha apunta hacia abajo y gira al abrir */
+.chatbot-sugerencias-flecha {
+  margin-left: auto;
+  transition: transform 0.25s ease;
+}
+
+.chatbot-sugerencias-flecha--abierta {
+  transform: rotate(180deg);
+}
+
+.chatbot-sugerencias-toggle:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+/* ── CAMPO DE TEXTO (preguntas libres a la IA) ─────────────── */
+.chatbot-form {
+  display: flex;
+  gap: 8px;
+  padding: 12px 15px 6px;
+  border-top: 1px solid var(--card-border);
+}
+
+.chatbot-input {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  background: var(--bg-color);
+  color: var(--text-color);
+  font: inherit;
+  font-size: 1rem; /* 16px o más: evita el zoom automático de iOS al enfocar */
+}
+
+.chatbot-input:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+.chatbot-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chatbot-send-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  border: none;
+  border-radius: 12px;
+  background: var(--accent-color);
+  color: var(--accent-contrast);
+  cursor: pointer;
+  transition: opacity 0.3s;
+}
+
+.chatbot-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Aviso de que las respuestas las genera una IA */
+.chatbot-aviso-ia {
+  margin: 0;
+  padding: 0 15px 10px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  opacity: 0.75;
+  text-align: center;
 }
 
 /* ── FOCO CON TECLADO ──────────────────────────────────────── */
@@ -262,6 +363,7 @@ body.light-mode .chatbot-option-btn:hover {
 .chatbot-toggle-btn:focus-visible,
 .chatbot-close-btn:focus-visible,
 .chatbot-option-btn:focus-visible,
+.chatbot-send-btn:focus-visible,
 .chatbot-message-action:focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;

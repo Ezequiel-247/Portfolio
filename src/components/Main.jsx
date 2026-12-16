@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import perfilImg from '../img/Perfil_1.webp';
 import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
@@ -7,13 +7,15 @@ import { textoSobreMi } from '../data/sobreMi';
 import { estudios } from '../data/estudios';
 import { certificados } from '../data/certificados';
 import { useLanguage } from '../context/LanguageContext';
+import { usePagina } from '../context/PaginaContext';
 import '../style/Educacion.css';
 import DescargarCV from './DescargarCV';
 import { useReveal } from '../hooks/useReveal';
 
 const Main = () =>{
     const { language, traducir } = useLanguage();
-    const [certificadoSeleccionado, setCertificadoSeleccionado] = useState(null);
+    // El certificado abierto vive en el contexto de la página (el chatbot también puede abrirlo)
+    const { certificadoSeleccionado, setCertificadoSeleccionado } = usePagina();
     const certificadoTriggerRef = useRef(null);
     const certificadoCloseRef = useRef(null);
     // Las cards de estudios y certificados se revelan al entrar en pantalla
@@ -46,7 +48,7 @@ const Main = () =>{
             document.removeEventListener('keydown', closeOnEscape);
             certificadoTrigger?.focus();
         };
-    }, [certificadoSeleccionado]);
+    }, [certificadoSeleccionado, setCertificadoSeleccionado]);
 
     return (
         <div className="main-container" id="inicio">

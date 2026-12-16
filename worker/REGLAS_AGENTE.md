@@ -167,8 +167,8 @@ Agregar acá lo que se vaya ocurriendo, y moverlo a la sección que corresponda 
 - [x] Probar la primera llamada real: `gemini-3.8-flash` era demasiado lento en el plan gratis. Se usa `gemini-3.5-flash-lite` (MINIMAL) como principal y `gemini-4-hydrogen` (LOW) como respaldo ante 429 o 503. Los 12 casos de prueba de la sección 12 dan bien.
 - [x] ~~SDK o REST~~ → REST con `fetch`, sin dependencias.
 - [x] ~~Número del rate limiting~~ → 10 mensajes por minuto por IP.
-- [ ] Subir el estado del tema (`useTheme`) y del certificado abierto (`Main.jsx`) a un contexto compartido para que el chatbot pueda controlarlos. *(Confirmado; se hace al implementar las herramientas.)*
+- [x] ~~Subir el tema y el certificado a un contexto compartido~~ → `src/context/PaginaContext.jsx` (tema, filtros de proyectos y habilidades, certificado abierto).
 - [x] ~~Definir qué hace `mostrar_certificado`~~ → decidido, ver la sección 7.
 - [x] ~~Identificador fijo de certificados~~ → `id: 'bases-de-datos-utn'` en `certificados.js`.
-- [ ] Integrar el Worker en el frontend: llamar a /chat, usar las respuestas fijas como respaldo y ejecutar las acciones validadas.
+- [x] ~~Integrar el Worker en el frontend~~ → `src/agente/` (cliente, historial, acciones validadas, respaldo) + `useChatbot`. URL en `.env.development` y `.env.production`.
 - [ ] Cuando el agente exista, sumar a la respuesta de tecnologías: "…como este mismo asistente".

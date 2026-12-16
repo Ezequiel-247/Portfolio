@@ -3,7 +3,7 @@ import '../style/Header.css';
 import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
 import { useLanguage } from '../context/LanguageContext';
-import { useTheme } from '../hooks/useTheme';
+import { usePagina } from '../context/PaginaContext';
 
 const Header = () => {
     const [menuOpen, setMenuOpen] = useState(false);
@@ -11,8 +11,8 @@ const Header = () => {
     // Obtenemos el idioma y la función para cambiarlo desde nuestro Contexto
     const { language, toggleLanguage, traducir } = useLanguage();
     
-    // Obtenemos la lógica del tema desde nuestro Custom Hook
-    const { darkMode, toggleTheme } = useTheme();
+    // El tema vive en el contexto de la página (el chatbot también puede cambiarlo)
+    const { darkMode, toggleTheme } = usePagina();
 
     useEffect(() => {
         if (!menuOpen) return undefined;

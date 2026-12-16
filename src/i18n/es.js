@@ -120,6 +120,28 @@ export const es = {
         cerrar: 'Cerrar asistente virtual',
         escribiendo: 'El asistente está escribiendo',
         saludo: '¡Hola! Soy el asistente virtual de Ezequiel. ¿En qué te puedo ayudar?',
+        // Campo de texto y avisos del agente de IA (worker/REGLAS_AGENTE.md)
+        placeholder: 'Escribí tu pregunta…',
+        placeholderSinIA: 'Elegí una de las preguntas',
+        sugerencias: 'Preguntas sugeridas',
+        enviar: 'Enviar pregunta',
+        avisoIA: 'Las respuestas se generan con IA (Gemini) y pueden tener errores.',
+        avisoBloqueado: 'No puedo responder eso, pero podés preguntarme sobre la experiencia, los proyectos o los estudios de Ezequiel.',
+        avisoLimite: 'Mandaste muchos mensajes seguidos. Esperá un minuto y probá de nuevo.',
+        avisoSinIA: 'Ahora no puedo responder preguntas escritas. Elegí una de estas preguntas y te respondo al instante.',
+        // Botones que agregan las acciones de la IA
+        irA: {
+            inicio: 'Ir al inicio',
+            'sobre-mi': 'Ver Sobre mí',
+            educacion: 'Ver Educación',
+            habilidades: 'Ver Stack Tecnológico',
+            proyectos: 'Ver Proyectos',
+            contacto: 'Ir a Contacto',
+        },
+        descargarCV: {
+            es: 'Descargar CV (español)',
+            en: 'Descargar CV (inglés)',
+        },
         opciones: [
             {
                 text: '¿Qué tecnologías maneja?',

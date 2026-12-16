@@ -4,11 +4,13 @@ import githubIcon from '../img/github.svg';
 import { listaProyectos, iconos, iconosMaterialSymbols, notaTecnica } from "../data/proyectos";
 import youtubeIcon from '../img/youtube.svg';
 import { useLanguage } from '../context/LanguageContext';
+import { usePagina } from '../context/PaginaContext';
 import { useReveal } from '../hooks/useReveal';
 
 const Proyectos = () => {
     const [expandidos, setExpandidos] = useState({});
-    const [filtroActivo, setFiltroActivo] = useState('todos');
+    // El filtro vive en el contexto de la página (el chatbot también puede cambiarlo)
+    const { filtroProyectos: filtroActivo, setFiltroProyectos: setFiltroActivo } = usePagina();
     const [activeSlide, setActiveSlide] = useState(0);
     const { language, traducir } = useLanguage();
     // Las cards se revelan al entrar en pantalla; se vuelven a observar al filtrar o cambiar idioma
