@@ -15,7 +15,13 @@ import {
     puedeEnviarMensaje,
 } from '../agente/mensajes';
 import { buscarCertificado, desplazarASeccion, esPantallaGrande } from '../agente/pagina';
-import { debeDesactivarLaIA, desactivarLaIA, elegirAvisoDeFalla, laIaFueDesactivada } from '../agente/respaldo';
+import {
+    debeDesactivarLaIA,
+    desactivarLaIA,
+    elegirAvisoDeFalla,
+    laIaFueDesactivada,
+    reactivarLaIA,
+} from '../agente/respaldo';
 
 /**
  * Propósito: manejar la conversación del chatbot. Usa el agente de IA si está disponible
@@ -152,14 +158,27 @@ export const useChatbot = ({ consultar = consultarAgente, iaConfigurada = tieneC
         }
     };
 
+    /**
+     * Propósito: volver a encender la IA cuando el visitante toca "Reintentar".
+     * Precondiciones: la IA está configurada (si no, el botón no se muestra).
+     * Parámetros: ninguno.
+     * Retorna: nada. Si la IA sigue caída, el próximo mensaje la vuelve a apagar.
+     */
+    const reintentarIA = () => {
+        reactivarLaIA();
+        setIaDisponible(true);
+    };
+
     // Preguntas y respuestas del chatbot: viven en los diccionarios (src/i18n)
     const opciones = traducir('chatbot.opciones');
-    // Con la conversación empezada, las opciones se muestran en una sola fila para dejar lugar
+    // Con la conversación empezada, las opciones se pliegan detrás de "Preguntas sugeridas"
     const conversacionIniciada = messages.length > 1;
+    // La IA se apagó por una falla: se muestra el aviso con el botón "Reintentar"
+    const puedeReintentarIA = iaConfigurada && !iaDisponible;
 
     // Retornamos todo lo que el componente visual necesite
     return {
         language, isOpen, setIsOpen, hasOpened, setHasOpened, messages, isTyping, opciones,
-        handleOptionClick, enviarMensaje, iaDisponible, conversacionIniciada,
+        handleOptionClick, enviarMensaje, iaDisponible, conversacionIniciada, puedeReintentarIA, reintentarIA,
     };
 };

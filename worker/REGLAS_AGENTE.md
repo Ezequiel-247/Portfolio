@@ -114,7 +114,7 @@ Tres niveles: modelo principal → modelo de respaldo → respuestas fijas (`src
 - **Worker:** ante `cupo_agotado` (429) o `sobrecargado` (503) prueba una vez con el modelo de respaldo. Ante `bloqueado`, `demora` o `error` no lo prueba y responde 503 directamente.
 - **Frontend**, según el `motivo` del 503:
   - `bloqueado`: el problema es la pregunta, no la IA. Mostrar "No puedo responder eso, pero podés preguntarme sobre…" con los botones de preguntas fijas. **La IA sigue activa** para el próximo mensaje.
-  - `cupo_agotado`, `sobrecargado`, `demora`, `error`, o la red falló: el problema es la IA. Mostrar los botones de preguntas fijas y **no volver a llamar a la IA en lo que queda de la visita**, para no hacer esperar 8 s en cada mensaje.
+  - `cupo_agotado`, `sobrecargado`, `demora`, `error`, o la red falló: el problema es la IA. Mostrar los botones de preguntas fijas y **no volver a llamar a la IA durante 5 minutos**, para no hacer esperar 8 s en cada mensaje. Explicar debajo del campo por qué no está disponible y ofrecer **Reintentar**.
   - `limite_usuario` (429 del Worker): el visitante mandó demasiados mensajes. Avisarle que espere un minuto; no desactivar la IA.
 
 ## 10. Marca de fuera de tema (opcional)

@@ -124,6 +124,8 @@ export const es = {
         placeholder: 'Escribí tu pregunta…',
         placeholderSinIA: 'Elegí una de las preguntas',
         sugerencias: 'Preguntas sugeridas',
+        iaNoDisponible: 'El asistente con IA no está disponible en este momento. Podés usar las preguntas de arriba.',
+        reintentar: 'Reintentar',
         enviar: 'Enviar pregunta',
         avisoIA: 'Las respuestas se generan con IA (Gemini) y pueden tener errores.',
         avisoBloqueado: 'No puedo responder eso, pero podés preguntarme sobre la experiencia, los proyectos o los estudios de Ezequiel.',

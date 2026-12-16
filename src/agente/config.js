@@ -12,6 +12,9 @@ export const AGENTE = {
     largoMaximoTextoHistorial: 2000,
     // Preguntas y respuestas previas que se mandan (10 mensajes = 5 pares).
     paresMaximosHistorial: 5,
-    // Clave de sessionStorage que recuerda que la IA falló en esta visita.
+    // Clave de sessionStorage que recuerda hasta cuándo la IA queda apagada después de fallar.
     claveIaDesactivada: 'chatbotIaDesactivada',
+    // Cuánto tiempo queda apagada: evita esperar en cada mensaje si la IA está caída,
+    // sin dejar el chat sin IA toda la visita por una falla pasajera.
+    duracionDesactivadaMs: 5 * 60 * 1000,
 };

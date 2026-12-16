@@ -248,7 +248,9 @@ describe('useChatbot con IA', () => {
 
         expect(result.current.messages.at(-1)).toMatchObject({ sender: 'bot', text: opcion.reply });
         expect(result.current.iaDisponible).toBe(false);
-        expect(sessionStorage.getItem('chatbotIaDesactivada')).toBe('si');
+        expect(result.current.puedeReintentarIA).toBe(true);
+        // Queda apagada por un rato (5 minutos), no para siempre
+        expect(Number(sessionStorage.getItem('chatbotIaDesactivada'))).toBeGreaterThan(Date.now());
     });
 
     it('si la IA falla en una pregunta escrita, avisa y apaga la IA', async () => {
@@ -287,9 +289,37 @@ describe('useChatbot con IA', () => {
         expect(result.current.iaDisponible).toBe(true);
     });
 
-    it('si la IA ya falló antes en la visita, arranca sin IA', () => {
-        sessionStorage.setItem('chatbotIaDesactivada', 'si');
+    it('si la IA falló hace poco, arranca sin IA', () => {
+        sessionStorage.setItem('chatbotIaDesactivada', String(Date.now() + 60000));
         const { result } = renderChatbotConIA(vi.fn());
         expect(result.current.iaDisponible).toBe(false);
+    });
+
+    it('si ya pasó el tiempo de la falla, arranca con IA', () => {
+        sessionStorage.setItem('chatbotIaDesactivada', String(Date.now() - 1000));
+        const { result } = renderChatbotConIA(vi.fn());
+        expect(result.current.iaDisponible).toBe(true);
+    });
+
+    it('"Reintentar" vuelve a encender la IA', async () => {
+        const consultar = vi.fn(async () => ({ ok: false, motivo: 'sin_conexion' }));
+        const { result } = renderChatbotConIA(consultar);
+
+        await act(async () => {
+            result.current.enviarMensaje('hola');
+        });
+        expect(result.current.iaDisponible).toBe(false);
+
+        act(() => {
+            result.current.reintentarIA();
+        });
+        expect(result.current.iaDisponible).toBe(true);
+        expect(result.current.puedeReintentarIA).toBe(false);
+        expect(sessionStorage.getItem('chatbotIaDesactivada')).toBeNull();
+    });
+
+    it('sin IA configurada no ofrece reintentar', () => {
+        const { result } = renderHook(() => useHarness({ iaConfigurada: false }), { wrapper: Proveedores });
+        expect(result.current.puedeReintentarIA).toBe(false);
     });
 });

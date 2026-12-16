@@ -358,6 +358,27 @@ body.light-mode .chatbot-option-btn:not(:disabled):hover {
   text-align: center;
 }
 
+/* Aviso cuando la IA se apagó por una falla: más visible que el aviso normal */
+.chatbot-aviso-ia--sin-ia {
+  opacity: 1;
+}
+
+.chatbot-reintentar-btn {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent-color);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.chatbot-reintentar-btn:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
 /* ── FOCO CON TECLADO ──────────────────────────────────────── */
 /* Solo aparece al navegar con teclado (no al hacer clic con el mouse) */
 .chatbot-toggle-btn:focus-visible,

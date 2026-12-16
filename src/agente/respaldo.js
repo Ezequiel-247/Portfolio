@@ -40,16 +40,18 @@ export function elegirAvisoDeFalla(motivo) {
 }
 
 /**
- * Propósito: saber si la IA ya falló antes en esta visita (sobrevive a recargar la página).
+ * Propósito: saber si la IA sigue apagada por una falla reciente (sobrevive a recargar la página).
  * Precondiciones: ninguna (si sessionStorage no está disponible, se considera que no falló).
- * Parámetros: ninguno.
- * Retorna: true si quedó marcada como desactivada.
+ * Parámetros:
+ *   - ahora: momento actual en milisegundos (se reemplaza en los tests).
+ * Retorna: true si todavía no pasó el tiempo de AGENTE.duracionDesactivadaMs desde la falla.
  * Subtarea reutilizada en: useChatbot.
  */
-export function laIaFueDesactivada() {
+export function laIaFueDesactivada(ahora = Date.now()) {
     let desactivada = false;
     try {
-        desactivada = sessionStorage.getItem(AGENTE.claveIaDesactivada) === 'si';
+        // Sin marca, Number(null) es 0: el resultado es false
+        desactivada = Number(sessionStorage.getItem(AGENTE.claveIaDesactivada)) > ahora;
     } catch {
         desactivada = false;
     }
@@ -57,16 +59,32 @@ export function laIaFueDesactivada() {
 }
 
 /**
- * Propósito: recordar en esta visita que la IA no está disponible.
+ * Propósito: apagar la IA por AGENTE.duracionDesactivadaMs después de una falla.
  * Precondiciones: ninguna (si sessionStorage falla, solo se pierde el recuerdo al recargar).
+ * Parámetros:
+ *   - ahora: momento actual en milisegundos (se reemplaza en los tests).
+ * Retorna: nada.
+ * Subtarea reutilizada en: useChatbot.
+ */
+export function desactivarLaIA(ahora = Date.now()) {
+    try {
+        sessionStorage.setItem(AGENTE.claveIaDesactivada, String(ahora + AGENTE.duracionDesactivadaMs));
+    } catch {
+        // Sin sessionStorage la IA queda apagada igual hasta recargar (lo maneja el estado del hook).
+    }
+}
+
+/**
+ * Propósito: volver a encender la IA (el visitante tocó "Reintentar").
+ * Precondiciones: ninguna.
  * Parámetros: ninguno.
  * Retorna: nada.
  * Subtarea reutilizada en: useChatbot.
  */
-export function desactivarLaIA() {
+export function reactivarLaIA() {
     try {
-        sessionStorage.setItem(AGENTE.claveIaDesactivada, 'si');
+        sessionStorage.removeItem(AGENTE.claveIaDesactivada);
     } catch {
-        // Sin sessionStorage la IA queda apagada igual hasta recargar (lo maneja el estado del hook).
+        // Sin sessionStorage no hay marca que borrar.
     }
 }

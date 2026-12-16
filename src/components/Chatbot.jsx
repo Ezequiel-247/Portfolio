@@ -18,7 +18,9 @@ const Chatbot = () => {
         handleOptionClick,
         enviarMensaje,
         iaDisponible,
-        conversacionIniciada
+        conversacionIniciada,
+        puedeReintentarIA,
+        reintentarIA
     } = useChatbot();
     // Lo que el usuario está escribiendo en el campo de texto
     const [texto, setTexto] = useState('');
@@ -208,6 +210,8 @@ const Chatbot = () => {
                             disabled={!iaDisponible}
                             placeholder={traducir(iaDisponible ? 'chatbot.placeholder' : 'chatbot.placeholderSinIA')}
                             aria-label={traducir('chatbot.placeholder')}
+                            // Al pasar el cursor por el campo bloqueado, explica por qué
+                            title={iaDisponible ? undefined : traducir('chatbot.iaNoDisponible')}
                         />
                         <button
                             type="submit"
@@ -220,6 +224,15 @@ const Chatbot = () => {
                         </button>
                     </form>
                     {iaDisponible && <p className="chatbot-aviso-ia">{traducir('chatbot.avisoIA')}</p>}
+                    {/* La IA se apagó por una falla: se explica por qué y se puede volver a intentar */}
+                    {puedeReintentarIA && (
+                        <p className="chatbot-aviso-ia chatbot-aviso-ia--sin-ia" role="status">
+                            {traducir('chatbot.iaNoDisponible')}{' '}
+                            <button type="button" className="chatbot-reintentar-btn" onClick={reintentarIA}>
+                                {traducir('chatbot.reintentar')}
+                            </button>
+                        </p>
+                    )}
                 </div>
             )}
         </div>
