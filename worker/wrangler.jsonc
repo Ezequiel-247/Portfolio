@@ -6,6 +6,11 @@
   "main": "src/index.js",
   "compatibility_date": "2026-12-01",
 
+  // URL pública: https://portfolio-agente-ia.ezequiel-ortiz-dev.workers.dev
+  "workers_dev": true,
+  // Sin URLs de vista previa: cada versión subida tendría su propia dirección pública.
+  "preview_urls": false,
+
   // Antes de cada `wrangler dev` y `wrangler deploy` se regenera el conocimiento
   // a partir de los datos del portfolio (una sola fuente de verdad).
   "build": {

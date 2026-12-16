@@ -104,5 +104,5 @@ Correrlo antes de cada commit: `npm run revisar && npm test`.
 
 ## Pendiente de verificar al publicar
 
-- La Cache API puede no funcionar en subdominios `*.workers.dev`. Si no funciona, el chat sigue andando: solo se pierde el ahorro de cupo.
-- Confirmar que el binding de rate limiting está disponible en el plan gratis (el build lo reconoce, falta verlo publicado).
+- ~~La Cache API puede no funcionar en `*.workers.dev`~~ → **Confirmado: no funciona** en `portfolio-agente-ia.ezequiel-ortiz-dev.workers.dev` (las preguntas fijas repetidas vuelven a consultar a la IA). El chat anda igual; para recuperar el ahorro de cupo hace falta un dominio propio.
+- ~~Rate limiting en el plan gratis~~ → **Confirmado**: el deploy publica el binding `LIMITE_POR_VISITANTE` (10 pedidos / 60 s).
