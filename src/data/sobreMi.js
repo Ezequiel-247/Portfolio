@@ -20,3 +20,10 @@ export const textoSobreMi = {
         ]
     }
 };
+
+// Redes públicas. Las usan Header, Main y Contactame, y el agente de IA (worker/)
+// para poder ofrecerlas cuando las piden en el chat.
+export const redes = {
+    linkedin: 'https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b',
+    github: 'https://github.com/Ezequiel-247',
+};

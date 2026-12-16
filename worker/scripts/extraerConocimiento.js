@@ -8,7 +8,7 @@ const IDIOMAS = ['es', 'en'];
 // Solo se copian estos campos. Cualquier campo nuevo (por ejemplo `referencia`,
 // que tiene teléfonos) queda afuera hasta que se agregue acá a propósito.
 const CAMPOS_PROYECTO = ['titulo', 'tipo', 'descripcion', 'tecnologias', 'demo', 'repo', 'video'];
-const CAMPOS_ESTUDIO = ['titulo', 'institucion', 'estado', 'promedio', 'descripcion'];
+const CAMPOS_ESTUDIO = ['titulo', 'institucion', 'estado', 'promedio', 'descripcion', 'idConstancia'];
 const CAMPOS_CERTIFICADO = ['id', 'titulo', 'institucion', 'duracion', 'fecha'];
 
 // Números de teléfono: "+" seguido de 8 o más dígitos, o 10 o más dígitos seguidos.
@@ -63,18 +63,36 @@ export function extraerHabilidades(habilidades, idioma) {
 }
 
 /**
+ * Propósito: copiar un proyecto con sus campos permitidos y, si tiene referencia laboral,
+ *   solo su nombre y puesto (los mismos datos que muestra la tarjeta del proyecto).
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - proyecto: un proyecto de src/data/proyectos.js.
+ * Retorna: el proyecto con los campos de CAMPOS_PROYECTO y, si corresponde, { referencia: { nombre, puesto } }.
+ *   El contacto de la referencia (su teléfono) nunca se copia.
+ * Subtarea reutilizada en: extraerConocimientoIdioma.
+ */
+export function extraerProyecto(proyecto) {
+    const resultado = elegirCampos(proyecto, CAMPOS_PROYECTO);
+    if (estaDefinido(proyecto.referencia)) {
+        resultado.referencia = { nombre: proyecto.referencia.Nombre, puesto: proyecto.referencia.Puesto };
+    }
+    return resultado;
+}
+
+/**
  * Propósito: armar el conocimiento del agente para un idioma.
  * Precondiciones: `fuentes` trae los datos de ambos idiomas (ver extraerConocimiento).
  * Parámetros:
- *   - fuentes: { sobreMi, proyectos, estudios, certificados, habilidades, textos }.
+ *   - fuentes: { sobreMi, redes, proyectos, estudios, certificados, habilidades, textos }.
  *   - idioma: 'es' o 'en'.
  * Retorna: { perfil, proyectos, estudios, certificados, habilidades, preguntasFijas }.
  */
 export function extraerConocimientoIdioma(fuentes, idioma) {
     const perfil = fuentes.sobreMi[idioma];
     const conocimiento = {
-        perfil: { titulo: perfil.title, parrafos: perfil.paragraphs },
-        proyectos: fuentes.proyectos[idioma].map((proyecto) => elegirCampos(proyecto, CAMPOS_PROYECTO)),
+        perfil: { titulo: perfil.title, parrafos: perfil.paragraphs, redes: fuentes.redes },
+        proyectos: fuentes.proyectos[idioma].map(extraerProyecto),
         estudios: fuentes.estudios[idioma].map((estudio) => elegirCampos(estudio, CAMPOS_ESTUDIO)),
         certificados: fuentes.certificados[idioma].map((certificado) => elegirCampos(certificado, CAMPOS_CERTIFICADO)),
         habilidades: extraerHabilidades(fuentes.habilidades, idioma),
@@ -90,7 +108,7 @@ export function extraerConocimientoIdioma(fuentes, idioma) {
  * Propósito: armar el conocimiento del agente en todos los idiomas.
  * Precondiciones: cada fuente tiene las claves 'es' y 'en', salvo `habilidades`, que es un solo arreglo.
  * Parámetros:
- *   - fuentes: { sobreMi, proyectos, estudios, certificados, habilidades, textos }.
+ *   - fuentes: { sobreMi, redes, proyectos, estudios, certificados, habilidades, textos }.
  * Retorna: { es: {...}, en: {...} }.
  */
 export function extraerConocimiento(fuentes) {

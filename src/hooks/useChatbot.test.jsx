@@ -211,15 +211,28 @@ describe('useChatbot con IA', () => {
 
     it('abre el certificado que pide la IA', async () => {
         const consultar = vi.fn(async () => ({
-            ok: true, texto: 'Acá está.', acciones: [{ tipo: 'mostrar_certificado', valor: null }], fueraDeTema: false,
+            ok: true, texto: 'Acá está.', acciones: [{ tipo: 'mostrar_certificado', valor: 'bases-de-datos-utn' }], fueraDeTema: false,
         }));
         const { result } = renderChatbotConIA(consultar);
 
         await act(async () => {
-            result.current.enviarMensaje('Mostrame sus certificados');
+            result.current.enviarMensaje('Mostrame su certificado de bases de datos');
         });
 
         expect(result.current.pagina.certificadoSeleccionado).toMatchObject({ titulo: 'Fundamentos de Bases de Datos - Avanzado' });
+    });
+
+    it('abre la constancia de título que pide la IA', async () => {
+        const consultar = vi.fn(async () => ({
+            ok: true, texto: 'Acá está.', acciones: [{ tipo: 'mostrar_certificado', valor: 'constancia-titulo-tecnicatura' }], fueraDeTema: false,
+        }));
+        const { result } = renderChatbotConIA(consultar);
+
+        await act(async () => {
+            result.current.enviarMensaje('Mostrame la constancia de título');
+        });
+
+        expect(result.current.pagina.certificadoSeleccionado).toMatchObject({ titulo: 'Constancia de título en trámite' });
     });
 
     it('si la IA cambia el idioma, la conversación sigue en vez de reiniciarse', async () => {

@@ -9,10 +9,11 @@ import { esObjetoPlano, tieneContenido } from './utilidades/condiciones.js';
  * Precondiciones: ninguna.
  * Parámetros:
  *   - idsCertificados: ids de los certificados del portfolio (para mostrar_certificado).
+ *   - enlaces: URLs públicas del portfolio (redes, demos, repos y videos) para mostrar_enlace.
  * Retorna: objeto { [tipo]: { valores, valorOpcional, descripcion } }.
  * Subtarea reutilizada en: chat.js, para filtrarAccionesValidas y para construirInstruccionSistema (prompt.js).
  */
-export function crearCatalogoAcciones(idsCertificados) {
+export function crearCatalogoAcciones(idsCertificados, enlaces = []) {
     const catalogo = {
         cambiar_tema: {
             valores: ['claro', 'oscuro'],
@@ -42,12 +43,18 @@ export function crearCatalogoAcciones(idsCertificados) {
         mostrar_certificado: {
             valores: idsCertificados,
             valorOpcional: true,
-            descripcion: 'Muestra un certificado. Usá su id si el usuario nombra uno; sin valor muestra los certificados.',
+            descripcion: 'Muestra un certificado o la constancia de título en trámite. Usá su id si el usuario nombra uno; sin valor lleva a la sección de certificados.',
         },
         descargar_cv: {
             valores: ['es', 'en'],
             valorOpcional: false,
             descripcion: 'Ofrece un botón para descargar el CV en ese idioma (nunca descarga solo).',
+        },
+        mostrar_enlace: {
+            valores: enlaces,
+            valorOpcional: false,
+            descripcion: 'Ofrece un botón para abrir un enlace (LinkedIn, GitHub, o la demo, el repositorio o el video de un proyecto). '
+                + 'Usala cuando mencionás uno de esos enlaces, con la URL exacta de los datos (nunca se abre solo).',
         },
     };
     return catalogo;

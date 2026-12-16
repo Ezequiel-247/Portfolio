@@ -3,7 +3,7 @@ import perfilImg from '../img/Perfil_1.webp';
 import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
 import '../style/Main.css';
-import { textoSobreMi } from '../data/sobreMi';
+import { textoSobreMi, redes } from '../data/sobreMi';
 import { estudios } from '../data/estudios';
 import { certificados } from '../data/certificados';
 import { useLanguage } from '../context/LanguageContext';
@@ -61,10 +61,10 @@ const Main = () =>{
                     <div className="redes-container">
                         <p className="redes-titulo">{traducir('main.redesTitulo')}</p>
                         <div className="redes-sociales-hero">
-                            <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer" title={traducir('redes.miLinkedin')}>
+                            <a href={redes.linkedin} target="_blank" rel="noopener noreferrer" title={traducir('redes.miLinkedin')}>
                                 <img className='icono' src={linkedinIcon} alt="LinkedIn"/>
                             </a>
-                            <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer" title={traducir('redes.miGithub')}>
+                            <a href={redes.github} target="_blank" rel="noopener noreferrer" title={traducir('redes.miGithub')}>
                                 <img className='icono' src={githubIcon} alt="GitHub"/>
                             </a>
                         </div>

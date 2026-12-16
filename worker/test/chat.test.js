@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { procesarChat } from '../src/chat.js';
+import { obtenerEnlaces, obtenerIdsCertificados, procesarChat } from '../src/chat.js';
 import { crearAlmacenCacheFalso, crearConocimientoDePrueba } from './ayudantes.js';
 
 const conocimiento = crearConocimientoDePrueba();
@@ -98,5 +98,29 @@ describe('procesarChat', () => {
         expect(JSON.parse(registro)).toEqual({ tipo: 'chat', fuente: 'ia', motivo: null, fueraDeTema: true, preguntaFija: null });
         expect(registro).not.toContain('privado');
         expect(registro).not.toContain('secreta');
+    });
+});
+
+describe('obtenerEnlaces', () => {
+    it('junta redes, demos, repos y videos sin repetir y descarta lo que no es URL', () => {
+        const enlaces = obtenerEnlaces({
+            perfil: { redes: { linkedin: 'https://li.test', github: 'https://gh.test' } },
+            proyectos: [
+                { demo: 'https://demo.test', repo: 'https://gh.test/repo' },
+                { demo: 'https://demo.test', video: 'javascript:alert(1)' },
+                {},
+            ],
+        });
+        expect(enlaces).toEqual(['https://li.test', 'https://gh.test', 'https://demo.test', 'https://gh.test/repo']);
+    });
+});
+
+describe('obtenerIdsCertificados', () => {
+    it('incluye los certificados y las constancias de título de los estudios', () => {
+        const ids = obtenerIdsCertificados({
+            certificados: [{ id: 'bases-de-datos-utn' }],
+            estudios: [{ idConstancia: 'constancia-titulo-tecnicatura' }, { titulo: 'Sin constancia' }],
+        });
+        expect(ids).toEqual(['bases-de-datos-utn', 'constancia-titulo-tecnicatura']);
     });
 });

@@ -14,10 +14,11 @@ export const ARCHIVOS_CV = {
  * Precondiciones: ninguna.
  * Parámetros:
  *   - idsCertificados: ids de src/data/certificados.js.
+ *   - urls: enlaces permitidos para mostrar_enlace (ver enlaces.js).
  * Retorna: { tipo: [valores permitidos] }. null significa "sin valor".
  * Subtarea reutilizada en: ejecutarAcciones.
  */
-export function crearListaPermitida(idsCertificados) {
+export function crearListaPermitida(idsCertificados, urls = []) {
     const lista = {
         cambiar_tema: ['claro', 'oscuro'],
         cambiar_idioma: ['es', 'en'],
@@ -26,6 +27,7 @@ export function crearListaPermitida(idsCertificados) {
         filtrar_habilidades: ['all', 'Frontend', 'Backend', 'Tools'],
         mostrar_certificado: [...idsCertificados, null],
         descargar_cv: ['es', 'en'],
+        mostrar_enlace: urls,
     };
     return lista;
 }
@@ -186,6 +188,20 @@ export function ofrecerCv(valor) {
     return boton;
 }
 
+/**
+ * Propósito: ejecutar mostrar_enlace. Nunca abre el enlace solo: ofrece un botón y el usuario hace clic.
+ * Precondiciones: la acción está permitida (la URL está en controles.enlaces).
+ * Parámetros:
+ *   - valor: la URL.
+ *   - controles: ver ejecutarAcciones.
+ * Retorna: { clave, href }.
+ * Subtarea reutilizada en: EJECUTORES.
+ */
+export function ofrecerEnlace(valor, controles) {
+    const boton = { clave: controles.enlaces[valor], href: valor };
+    return boton;
+}
+
 const EJECUTORES = {
     cambiar_tema: cambiarTema,
     cambiar_idioma: cambiarIdioma,
@@ -194,6 +210,7 @@ const EJECUTORES = {
     filtrar_habilidades: filtrarHabilidades,
     mostrar_certificado: mostrarCertificado,
     descargar_cv: ofrecerCv,
+    mostrar_enlace: ofrecerEnlace,
 };
 
 /**
@@ -202,14 +219,14 @@ const EJECUTORES = {
  * Parámetros:
  *   - acciones: lista de { tipo, valor } que devolvió el Worker.
  *   - controles: {
- *       idsCertificados, esPantallaGrande,
+ *       idsCertificados, enlaces ({ url: clave }, ver enlaces.js), esPantallaGrande,
  *       definirTema(oscuro), cambiarIdioma(idioma), irASeccion(id),
  *       filtrarProyectos(valor), filtrarHabilidades(valor), abrirCertificado(id)
  *     }.
  * Retorna: los botones a mostrar debajo de la respuesta: [{ clave, href, descarga? }].
  */
 export function ejecutarAcciones(acciones, controles) {
-    const listaPermitida = crearListaPermitida(controles.idsCertificados);
+    const listaPermitida = crearListaPermitida(controles.idsCertificados, Object.keys(controles.enlaces ?? {}));
     const botones = acciones
         .filter((accion) => esAccionPermitida(accion, listaPermitida))
         .map((accion) => EJECUTORES[accion.tipo](accion.valor ?? null, controles))

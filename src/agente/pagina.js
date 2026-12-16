@@ -40,10 +40,10 @@ export function desplazarASeccion(id) {
 }
 
 /**
- * Propósito: buscar un certificado por id para abrirlo en el modal.
+ * Propósito: buscar un certificado o constancia por id para abrirlo en el modal.
  * Precondiciones: ninguna.
  * Parámetros:
- *   - certificados: lista del idioma actual (src/data/certificados.js).
+ *   - certificados: lista de { id, imagen, titulo } (ver crearListaDeDocumentos).
  *   - id: id buscado.
  * Retorna: { imagen, titulo } como lo usa el modal de Main.jsx, o null si no existe.
  * Subtarea reutilizada en: useChatbot (acción mostrar_certificado).
@@ -52,4 +52,39 @@ export function buscarCertificado(certificados, id) {
     const encontrado = certificados.find((certificado) => certificado.id === id);
     const seleccion = encontrado ? { imagen: encontrado.imagen, titulo: encontrado.titulo } : null;
     return seleccion;
+}
+
+/**
+ * Propósito: saber si un estudio tiene una constancia de título para mostrar.
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - estudio: un estudio de src/data/estudios.js.
+ * Retorna: true si tiene `idConstancia`.
+ * Subtarea reutilizada en: crearListaDeDocumentos.
+ */
+export function tieneConstancia(estudio) {
+    const conConstancia = typeof estudio.idConstancia === 'string' && estudio.idConstancia !== '';
+    return conConstancia;
+}
+
+/**
+ * Propósito: juntar todo lo que se puede abrir en el modal de certificados.
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - certificados: certificados del idioma actual (src/data/certificados.js).
+ *   - estudios: estudios del idioma actual (src/data/estudios.js).
+ *   - tituloConstancia: título del modal para las constancias (ya traducido).
+ * Retorna: arreglo de { id, imagen, titulo }.
+ * Subtarea reutilizada en: useChatbot (acción mostrar_certificado).
+ */
+export function crearListaDeDocumentos(certificados, estudios, tituloConstancia) {
+    const documentos = [
+        ...certificados.map((certificado) => ({ id: certificado.id, imagen: certificado.imagen, titulo: certificado.titulo })),
+        ...estudios.filter(tieneConstancia).map((estudio) => ({
+            id: estudio.idConstancia,
+            imagen: estudio.certificado,
+            titulo: tituloConstancia,
+        })),
+    ];
+    return documentos;
 }

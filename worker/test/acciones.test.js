@@ -6,7 +6,7 @@ import {
     filtrarAccionesValidas,
 } from '../src/acciones.js';
 
-const catalogo = crearCatalogoAcciones(['bases-de-datos-utn']);
+const catalogo = crearCatalogoAcciones(['bases-de-datos-utn'], ['https://li.test']);
 
 describe('esAccionValida', () => {
     it('acepta acciones del catálogo con valores permitidos', () => {
@@ -66,5 +66,13 @@ describe('describirAccionesParaPrompt', () => {
         expect(texto).toContain('- cambiar_tema:');
         expect(texto).toContain('"bases-de-datos-utn" (valor opcional)');
         expect(texto).not.toMatch(/enviar_|completar_/);
+    });
+});
+
+describe('mostrar_enlace', () => {
+    it('acepta solo URLs que están en los datos', () => {
+        expect(esAccionValida({ tipo: 'mostrar_enlace', valor: 'https://li.test' }, catalogo)).toBe(true);
+        expect(esAccionValida({ tipo: 'mostrar_enlace', valor: 'https://sitio-malicioso.test' }, catalogo)).toBe(false);
+        expect(esAccionValida({ tipo: 'mostrar_enlace', valor: null }, catalogo)).toBe(false);
     });
 });

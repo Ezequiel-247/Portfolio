@@ -2,6 +2,10 @@ import { useState, useEffect, useRef } from 'react';
 import { useLanguage } from '../context/LanguageContext';
 import { usePagina } from '../context/PaginaContext';
 import { certificados } from '../data/certificados';
+import { estudios } from '../data/estudios';
+import { listaProyectos } from '../data/proyectos';
+import { redes } from '../data/sobreMi';
+import { crearMapaDeEnlaces } from '../agente/enlaces';
 import { ejecutarAcciones } from '../agente/acciones';
 import { consultarAgente } from '../agente/clienteAgente';
 import { tieneContenido } from '../agente/condiciones';
@@ -14,7 +18,7 @@ import {
     crearRespuestaFija,
     puedeEnviarMensaje,
 } from '../agente/mensajes';
-import { buscarCertificado, desplazarASeccion, esPantallaGrande } from '../agente/pagina';
+import { buscarCertificado, crearListaDeDocumentos, desplazarASeccion, esPantallaGrande } from '../agente/pagina';
 import {
     debeDesactivarLaIA,
     desactivarLaIA,
@@ -64,9 +68,11 @@ export const useChatbot = ({ consultar = consultarAgente, iaConfigurada = tieneC
      * Subtarea reutilizada en: consultarIA.
      */
     const crearControles = () => {
-        const certificadosActuales = certificados[language];
+        // Certificados y constancias de título: todo lo que abre el modal
+        const documentos = crearListaDeDocumentos(certificados[language], estudios[language], traducir('main.constanciaTitulo'));
         const controles = {
-            idsCertificados: certificadosActuales.map((certificado) => certificado.id),
+            idsCertificados: documentos.map((documento) => documento.id),
+            enlaces: crearMapaDeEnlaces(redes, listaProyectos[language]),
             esPantallaGrande: esPantallaGrande(),
             definirTema,
             cambiarIdioma: (idioma) => {
@@ -76,7 +82,7 @@ export const useChatbot = ({ consultar = consultarAgente, iaConfigurada = tieneC
             irASeccion: desplazarASeccion,
             filtrarProyectos: setFiltroProyectos,
             filtrarHabilidades: setCategoriaHabilidades,
-            abrirCertificado: (id) => setCertificadoSeleccionado(buscarCertificado(certificadosActuales, id)),
+            abrirCertificado: (id) => setCertificadoSeleccionado(buscarCertificado(documentos, id)),
         };
         return controles;
     };

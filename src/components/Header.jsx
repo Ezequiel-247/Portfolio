@@ -3,6 +3,7 @@ import '../style/Header.css';
 import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
 import { useLanguage } from '../context/LanguageContext';
+import { redes } from '../data/sobreMi';
 import { usePagina } from '../context/PaginaContext';
 
 const Header = () => {
@@ -44,11 +45,11 @@ const Header = () => {
 
         {/* Accesos directos a redes, visibles en mobile sin necesidad de abrir el menú */}
         <div className="redes-header">
-            <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer" title={traducir('redes.miLinkedin')}>
+            <a href={redes.linkedin} target="_blank" rel="noopener noreferrer" title={traducir('redes.miLinkedin')}>
                 <img className="icono" src={linkedinIcon} alt="" />
                 <span>LinkedIn</span>
             </a>
-            <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer" title={traducir('redes.miGithub')}>
+            <a href={redes.github} target="_blank" rel="noopener noreferrer" title={traducir('redes.miGithub')}>
                 <img className="icono" src={githubIcon} alt="" />
                 <span>GitHub</span>
             </a>

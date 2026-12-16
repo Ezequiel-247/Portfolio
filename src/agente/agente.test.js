@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { consultarAgente, construirCuerpoPedido, interpretarRespuestaAgente } from './clienteAgente.js';
 import { construirHistorial } from './historial.js';
 import { ejecutarAcciones } from './acciones.js';
+import { crearMapaDeEnlaces } from './enlaces.js';
 import { debeDesactivarLaIA, elegirAvisoDeFalla } from './respaldo.js';
 import { puedeEnviarMensaje } from './mensajes.js';
 
@@ -12,6 +13,7 @@ function crearFetchFalso(estado, cuerpo) {
 function crearControlesFalsos(extra = {}) {
     return {
         idsCertificados: ['bases-de-datos-utn'],
+        enlaces: { 'https://li.test': 'chatbot.enlaces.linkedin' },
         esPantallaGrande: true,
         definirTema: vi.fn(),
         cambiarIdioma: vi.fn(),
@@ -144,6 +146,29 @@ describe('acciones', () => {
         expect(botones).toEqual([]);
         expect(controles.irASeccion).not.toHaveBeenCalled();
         expect(controles.definirTema).not.toHaveBeenCalled();
+    });
+
+    it('mostrar_enlace ofrece un botón solo para URLs de los datos', () => {
+        const botones = ejecutarAcciones([
+            { tipo: 'mostrar_enlace', valor: 'https://li.test' },
+            { tipo: 'mostrar_enlace', valor: 'https://sitio-malicioso.test' },
+            { tipo: 'mostrar_enlace', valor: 'javascript:alert(1)' },
+        ], crearControlesFalsos());
+        expect(botones).toEqual([{ clave: 'chatbot.enlaces.linkedin', href: 'https://li.test' }]);
+    });
+
+    it('crearMapaDeEnlaces junta redes y enlaces de proyectos con el texto de su botón', () => {
+        const mapa = crearMapaDeEnlaces(
+            { linkedin: 'https://li.test', github: 'https://gh.test' },
+            [{ demo: 'https://demo.test', repo: 'https://gh.test/repo' }, { video: 'https://yt.test' }, {}],
+        );
+        expect(mapa).toEqual({
+            'https://li.test': 'chatbot.enlaces.linkedin',
+            'https://gh.test': 'chatbot.enlaces.github',
+            'https://demo.test': 'chatbot.enlaces.demo',
+            'https://gh.test/repo': 'chatbot.enlaces.repo',
+            'https://yt.test': 'chatbot.enlaces.video',
+        });
     });
 
     describe('mostrar_certificado', () => {

@@ -4,6 +4,7 @@ import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContactForm } from '../hooks/useContactForm.js';
+import { redes } from '../data/sobreMi';
 import DescargarCV from './DescargarCV';
 
 const RECAPTCHA_SITE_KEY = '6LdnikEtAAAAAPTI05U-5NLBOYgESy9Ezosd6lQk';
@@ -91,10 +92,10 @@ const Contactame = () =>{
                         {traducir('contacto.notaSpam')}
                     </p>
                     <div className="redes-sociales-contacto">
-                        <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer">
+                        <a href={redes.linkedin} target="_blank" rel="noopener noreferrer">
                             <img className='icono' src={linkedinIcon} alt="LinkedIn" title={traducir('redes.miLinkedin')}/>
                         </a>
-                        <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer">
+                        <a href={redes.github} target="_blank" rel="noopener noreferrer">
                             <img className='icono' src={githubIcon} alt="GitHub" title={traducir('redes.miGithub')}/>
                         </a>
                         <a
@@ -156,8 +157,8 @@ const Contactame = () =>{
                 <nav className="footer-links" aria-label={traducir('contacto.enlacesPie')}>
                     <a href="#habilidades">{traducir('contacto.pieStack')}</a>
                     <a href="#proyectos">{traducir('contacto.pieProyectos')}</a>
-                    <a href="https://github.com/Ezequiel-247" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href={redes.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <a href={redes.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
                 </nav>
             </div>
         </footer>

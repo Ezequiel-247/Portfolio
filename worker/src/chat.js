@@ -47,7 +47,8 @@ export function prepararConsulta(pedido, conocimientoIdioma, catalogo) {
 }
 
 /**
- * Propósito: obtener los ids de los certificados de un idioma.
+ * Propósito: obtener los ids de lo que se puede mostrar con mostrar_certificado:
+ *   los certificados y las constancias de título de los estudios.
  * Precondiciones: cada certificado tiene `id`.
  * Parámetros:
  *   - conocimientoIdioma: conocimiento de un idioma.
@@ -55,8 +56,41 @@ export function prepararConsulta(pedido, conocimientoIdioma, catalogo) {
  * Subtarea reutilizada en: procesarChat (para crear el catálogo de acciones).
  */
 export function obtenerIdsCertificados(conocimientoIdioma) {
-    const ids = conocimientoIdioma.certificados.map((certificado) => certificado.id);
+    const ids = [
+        ...conocimientoIdioma.certificados.map((certificado) => certificado.id),
+        ...conocimientoIdioma.estudios.map((estudio) => estudio.idConstancia).filter(tieneContenido),
+    ];
     return ids;
+}
+
+/**
+ * Propósito: saber si un valor es una URL web.
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - valor: cualquier valor.
+ * Retorna: true si es un texto que empieza con https:// o http://.
+ * Subtarea reutilizada en: obtenerEnlaces.
+ */
+export function esUrlWeb(valor) {
+    const esUrl = typeof valor === 'string' && /^https?:\/\//.test(valor);
+    return esUrl;
+}
+
+/**
+ * Propósito: obtener los enlaces públicos que la IA puede ofrecer con mostrar_enlace.
+ * Precondiciones: ninguna (los campos que falten se ignoran).
+ * Parámetros:
+ *   - conocimientoIdioma: conocimiento de un idioma.
+ * Retorna: arreglo de URLs sin repetir: redes y demos, repositorios y videos de los proyectos.
+ * Subtarea reutilizada en: procesarChat (para crear el catálogo de acciones).
+ */
+export function obtenerEnlaces(conocimientoIdioma) {
+    const candidatos = [
+        ...Object.values(conocimientoIdioma.perfil.redes ?? {}),
+        ...conocimientoIdioma.proyectos.flatMap((proyecto) => [proyecto.demo, proyecto.repo, proyecto.video]),
+    ];
+    const enlaces = [...new Set(candidatos.filter(esUrlWeb))];
+    return enlaces;
 }
 
 /**
@@ -84,7 +118,7 @@ export async function procesarChat(pedido, dependencias) {
     if (tieneContenido(enCache)) {
         resultado = { estado: 200, cuerpo: { ok: true, ...enCache, fuente: 'cache' } };
     } else {
-        const catalogo = crearCatalogoAcciones(obtenerIdsCertificados(conocimientoIdioma));
+        const catalogo = crearCatalogoAcciones(obtenerIdsCertificados(conocimientoIdioma), obtenerEnlaces(conocimientoIdioma));
         const respuestaModelo = await consultar(prepararConsulta(pedido, conocimientoIdioma, catalogo));
         if (respuestaModelo.ok) {
             const contenido = {

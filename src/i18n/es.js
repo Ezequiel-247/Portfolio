@@ -140,6 +140,13 @@ export const es = {
             proyectos: 'Ver Proyectos',
             contacto: 'Ir a Contacto',
         },
+        enlaces: {
+            linkedin: 'Ver LinkedIn',
+            github: 'Ver GitHub',
+            demo: 'Ver demo',
+            repo: 'Ver repositorio',
+            video: 'Ver video',
+        },
         descargarCV: {
             es: 'Descargar CV (español)',
             en: 'Descargar CV (inglés)',

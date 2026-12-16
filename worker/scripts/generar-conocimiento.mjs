@@ -17,7 +17,7 @@ const ARCHIVO_SALIDA = resolve(CARPETA_WORKER, 'generado', 'conocimiento.json');
  * Propósito: cargar los módulos de datos del portfolio con Vite.
  * Precondiciones: Vite está instalado en la raíz del portfolio.
  * Parámetros: ninguno.
- * Retorna: Promise con { sobreMi, proyectos, estudios, certificados, habilidades, textos }.
+ * Retorna: Promise con { sobreMi, redes, proyectos, estudios, certificados, habilidades, textos }.
  */
 async function cargarFuentes() {
     const servidor = await createServer({
@@ -39,6 +39,7 @@ async function cargarFuentes() {
         ]);
         fuentes = {
             sobreMi: sobreMi.textoSobreMi,
+            redes: sobreMi.redes,
             proyectos: proyectos.listaProyectos,
             estudios: estudios.estudios,
             certificados: certificados.certificados,

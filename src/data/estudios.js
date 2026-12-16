@@ -8,6 +8,8 @@ export const estudios = {
             institucion: "Universidad Nacional de Hurlingham (UNAHUR)",
             logo: unahurLogo,
             certificado: certificadoTitulo,
+            // Id fijo de la constancia: lo usa el chatbot para abrirla (acción mostrar_certificado)
+            idConstancia: 'constancia-titulo-tecnicatura',
             estado: "Graduado",
             promedio: "Promedio: 7.94 | Titulo: En trámite",
             descripcion: "Durante mi formación adquirí sólidos conocimientos en programación, diseño de algoritmos,"+
@@ -31,6 +33,8 @@ export const estudios = {
             institucion: "Universidad Nacional de Hurlingham (UNAHUR)",
             logo: unahurLogo,
             certificado: certificadoTitulo,
+            // Id fijo de la constancia: lo usa el chatbot para abrirla (acción mostrar_certificado)
+            idConstancia: 'constancia-titulo-tecnicatura',
             estado: "Graduated",
             promedio: "GPA: 7.94 | Degree: In process",
             descripcion: "During my training, I acquired solid knowledge in programming, algorithm design, " +

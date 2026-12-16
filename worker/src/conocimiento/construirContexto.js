@@ -56,14 +56,59 @@ export function formatearProyecto(proyecto) {
  * Propósito: dar formato a un estudio.
  * Precondiciones: el estudio tiene `titulo`, `institucion`, `estado` y `descripcion`.
  * Parámetros:
- *   - estudio: { titulo, institucion, estado, promedio?, descripcion }.
+ *   - estudio: { titulo, institucion, estado, promedio?, descripcion, idConstancia? }.
  * Retorna: el estudio en una línea.
  * Subtarea reutilizada en: construirContextoPortfolio.
  */
 export function formatearEstudio(estudio) {
     const promedio = tieneContenido(estudio.promedio) ? `, ${estudio.promedio}` : '';
-    const linea = `- ${estudio.titulo} — ${estudio.institucion} (${estudio.estado}${promedio}). ${estudio.descripcion}`;
+    const constancia = tieneContenido(estudio.idConstancia)
+        ? ` Tiene una constancia de título en trámite que se puede mostrar [id: ${estudio.idConstancia}].`
+        : '';
+    const linea = `- ${estudio.titulo} — ${estudio.institucion} (${estudio.estado}${promedio}). ${estudio.descripcion}${constancia}`;
     return linea;
+}
+
+/**
+ * Propósito: listar las redes públicas de Ezequiel para el contexto.
+ * Precondiciones: ninguna (si no hay redes, devuelve una lista vacía).
+ * Parámetros:
+ *   - redes: { linkedin, github } o undefined.
+ * Retorna: líneas "- LinkedIn: url".
+ * Subtarea reutilizada en: construirContextoPortfolio.
+ */
+export function formatearRedes(redes) {
+    const nombres = { linkedin: 'LinkedIn', github: 'GitHub' };
+    const lineas = Object.entries(redes ?? {}).map(([red, url]) => `- ${nombres[red] ?? red}: ${url}`);
+    return lineas;
+}
+
+/**
+ * Propósito: saber si un proyecto tiene una referencia laboral.
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - proyecto: un proyecto del conocimiento.
+ * Retorna: true si tiene `referencia`.
+ * Subtarea reutilizada en: formatearReferencias.
+ */
+export function tieneReferencia(proyecto) {
+    const conReferencia = tieneContenido(proyecto.referencia);
+    return conReferencia;
+}
+
+/**
+ * Propósito: listar las referencias laborales (nombre, puesto y proyecto, nunca su contacto).
+ * Precondiciones: ninguna.
+ * Parámetros:
+ *   - proyectos: proyectos del conocimiento.
+ * Retorna: una línea por referencia.
+ * Subtarea reutilizada en: construirContextoPortfolio.
+ */
+export function formatearReferencias(proyectos) {
+    const lineas = proyectos
+        .filter(tieneReferencia)
+        .map((proyecto) => `- ${proyecto.referencia.nombre} (${proyecto.referencia.puesto}), en el proyecto "${proyecto.titulo}".`);
+    return lineas;
 }
 
 /**
@@ -76,6 +121,11 @@ export function formatearEstudio(estudio) {
 export function construirContextoPortfolio(conocimiento) {
     const secciones = [
         formatearSeccion('Perfil', [conocimiento.perfil.titulo, ...conocimiento.perfil.parrafos]),
+        formatearSeccion('Redes (públicas, se pueden compartir)', formatearRedes(conocimiento.perfil.redes)),
+        formatearSeccion(
+            'Referencias laborales (nombre y puesto públicos; su contacto NO se comparte)',
+            formatearReferencias(conocimiento.proyectos),
+        ),
         formatearSeccion(
             'Respuestas aprobadas por Ezequiel (fuente más confiable)',
             conocimiento.preguntasFijas.map((pregunta) => `### ${pregunta.texto}\n${pregunta.respuesta}`),
