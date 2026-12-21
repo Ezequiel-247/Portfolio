@@ -35,7 +35,7 @@ Durante mi experiencia en el Instituto Nacional de Tecnología Agropecuaria desa
 | --- | --- | --- |
 | Portfolio personal profesional | React, Vite, CSS, Render | [Sitio](https://portfolio-ezequiel-qzz0.onrender.com/) · [Código](https://github.com/Ezequiel-247/Portfolio) |
 | Sistema de Acompañamiento de Alumnos Universitarios | React, TypeScript, Node.js, Sequelize, PostgreSQL, Docker, Swagger | [Demo](https://desapp-frontend.onrender.com/) · [Código](https://github.com/Ezequiel-247/DessApp) |
-| Plataforma de streaming Full Stack | React, Node.js, Sequelize, SQLite | [Demo](https://app-de-series-estilo-netflix-front.onrender.com) · [Código](https://github.com/Ezequiel-247/App-de-Series-estilo-NETFLIX) |
+| CineVerse — Plataforma de streaming Full Stack | React, Node.js, Express, Sequelize, SQLite, JWT | [Demo](https://cineverse-app-j44i.onrender.com) · [Código](https://github.com/Ezequiel-247/App-de-Series-) |
 | UnaHur Anti Social | React, Node.js, Sequelize, PostgreSQL | [Demo](https://red-anti-social-front.onrender.com/) · [Código](https://github.com/Ezequiel-247/Red-Anti-Social-Unahur) |
 
 > Las demos alojadas en servicios gratuitos pueden tardar unos segundos en responder después de un período de inactividad.

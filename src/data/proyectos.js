@@ -1,5 +1,5 @@
 // Importamos las imágenes aquí para mantener el orden
-import homeNetflixImg from '../img/home_netflix.webp';
+import cineVerseImg from '../img/CineVerse.webp';
 import unaHurImg from '../img/Anti-Social.webp';
 import intaImg from '../img/INTA.webp';
 import desarrolloAppImg from '../img/Desarrollo_App.webp';
@@ -75,14 +75,18 @@ export const iconos = {
     "React Query": "sync",
     "Cloudflare Workers": "cloud_sync",
     "Gemini API": "auto_awesome",
-    "Vitest": "task_alt"
+    "Vitest": "task_alt",
+    "Express": "route",
+    "JWT": "key",
+    "Jest": "science",
+    "GitHub Actions": "autorenew"
 };
 
 // Claves de "iconos" que en realidad son nombres de Material Symbols, no imágenes.
 // Se usa para decidir <img> vs <span class="material-symbols-outlined"> sin depender
 // de que el valor "empiece con http" (ya no aplica: los logos ahora son imports locales).
 export const iconosMaterialSymbols = new Set([
-    "bolt", "cloud_sync", "hub", "security", "code", "auto_awesome", "cloud", "deployed_code", "database", "description", "http", "data_object", "dns", "sync", "task_alt"
+    "bolt", "cloud_sync", "hub", "security", "code", "auto_awesome", "cloud", "deployed_code", "database", "description", "http", "data_object", "dns", "sync", "task_alt", "route", "key", "science", "autorenew"
 ]);
 
 export const habilidadesNiveles = {
@@ -555,22 +559,25 @@ export const listaProyectos = {
             abrirChat: true
         },
         {
-            titulo: "Plataforma de streaming — Full Stack",
+            titulo: "CineVerse — Plataforma de streaming Full Stack",
             tipo: "personal",
-            imagen: homeNetflixImg,
+            imagen: cineVerseImg,
             descripcion:
-                "Este proyecto es una simulación de la experiencia de usuario de Netflix, " +
-                "desarrollada como una aplicación Full Stack. La plataforma permite el registro " +
-                "de usuarios, la gestión de múltiples perfiles (hasta 3) y la exploración de un " +
-                "catálogo dinámico precargado con 50 títulos. Además, integra la API de YouTube " +
-                "para reproducir los tráilers reales al interactuar con las series y películas.",
+                "Plataforma de streaming Full Stack con catálogo de películas y series, cuentas de usuario, " +
+                "hasta 3 perfiles por cuenta, \"Mi Lista\" y tráilers integrados desde YouTube.\n\n" +
+                "• Frontend en React 19 con React Router: banner destacado, carruseles con Top 10, explorar por género, " +
+                "buscador en tiempo real y diseño responsive con navegación inferior en mobile.\n" +
+                "• API REST propia en Node.js con Express, Sequelize y SQLite: autenticación con JWT y \"Recordarme\", " +
+                "contraseñas con bcrypt, validación con Joi y roles (solo un admin gestiona el catálogo).\n" +
+                "• Autorización por dueño: cada usuario solo puede ver y modificar sus propios perfiles y su lista.\n" +
+                "• Tests de la API (Jest + Supertest) y del front (Vitest + Testing Library), con integración continua en GitHub Actions.",
             tecnologias: {
                 frontend: ["React", "CSS"],
-                backend: ["JavaScript", "Node.js", "Sequelize", "Sqlite"],
-                herramientas: ["Render"]
+                backend: ["JavaScript", "Node.js", "Express", "Sequelize", "SQLite", "JWT"],
+                herramientas: ["Jest", "Vitest", "GitHub Actions", "Render"]
             },
-            repo: "https://github.com/Ezequiel-247/App-de-Series-estilo-NETFLIX",
-            demo: "https://app-de-series-estilo-netflix-front.onrender.com"
+            repo: "https://github.com/Ezequiel-247/App-de-Series-",
+            demo: "https://cineverse-app-j44i.onrender.com"
         },
         {
             titulo: "UnaHur - Anti Social",
@@ -716,22 +723,25 @@ export const listaProyectos = {
             abrirChat: true
         },
         {
-            titulo: "Streaming Platform — Full Stack",
+            titulo: "CineVerse — Full Stack Streaming Platform",
             tipo: "personal",
-            imagen: homeNetflixImg,
+            imagen: cineVerseImg,
             descripcion:
-                "This project is a simulation of the Netflix user experience, " +
-                "developed as a Full Stack application. The platform allows user registration, " +
-                "management of multiple profiles (up to 3), and exploration of a " +
-                "dynamic catalog preloaded with 50 titles. In addition, it integrates the YouTube API " +
-                "to play real trailers when interacting with series and movies.",
+                "Full Stack streaming platform with a movie and series catalog, user accounts, " +
+                "up to 3 profiles per account, \"My List\" and trailers embedded from YouTube.\n\n" +
+                "• React 19 frontend with React Router: featured banner, Top 10 carousels, browse by genre, " +
+                "real-time search and a responsive design with bottom navigation on mobile.\n" +
+                "• Custom REST API in Node.js with Express, Sequelize and SQLite: JWT authentication with \"Remember me\", " +
+                "bcrypt-hashed passwords, Joi validation and roles (only an admin can manage the catalog).\n" +
+                "• Owner-based authorization: each user can only see and modify their own profiles and list.\n" +
+                "• API tests (Jest + Supertest) and frontend tests (Vitest + Testing Library), with continuous integration on GitHub Actions.",
             tecnologias: {
                 frontend: ["React", "CSS"],
-                backend: ["JavaScript", "Node.js", "Sequelize", "Sqlite"],
-                herramientas: ["Render"]
+                backend: ["JavaScript", "Node.js", "Express", "Sequelize", "SQLite", "JWT"],
+                herramientas: ["Jest", "Vitest", "GitHub Actions", "Render"]
             },
-            repo: "https://github.com/Ezequiel-247/App-de-Series-estilo-NETFLIX",
-            demo: "https://app-de-series-estilo-netflix-front.onrender.com"
+            repo: "https://github.com/Ezequiel-247/App-de-Series-",
+            demo: "https://cineverse-app-j44i.onrender.com"
         },
         {
             titulo: "UnaHur - Anti Social",
