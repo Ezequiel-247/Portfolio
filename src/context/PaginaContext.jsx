@@ -12,6 +12,21 @@ export const PaginaProvider = ({ children }) => {
     const [categoriaHabilidades, setCategoriaHabilidades] = useState('all');
     // { imagen, titulo } del certificado abierto en el modal, o null
     const [certificadoSeleccionado, setCertificadoSeleccionado] = useState(null);
+    // Ventana del chatbot: vive acá para que otros componentes puedan abrirla
+    // (por ejemplo, el botón "Interactuá con el chat" de la card del asistente).
+    const [chatAbierto, setChatAbierto] = useState(false);
+    // Si alguna vez se abrió: apaga el globo de saludo y el pulso del botón
+    const [chatYaAbierto, setChatYaAbierto] = useState(false);
+
+    /**
+     * Propósito: abrir la ventana del chatbot desde cualquier parte de la página.
+     * Precondiciones: ninguna.
+     * Retorna: nada (marca el chat como abierto y como abierto alguna vez).
+     */
+    const abrirChat = () => {
+        setChatAbierto(true);
+        setChatYaAbierto(true);
+    };
 
     const valor = {
         darkMode,
@@ -23,6 +38,11 @@ export const PaginaProvider = ({ children }) => {
         setCategoriaHabilidades,
         certificadoSeleccionado,
         setCertificadoSeleccionado,
+        chatAbierto,
+        setChatAbierto,
+        chatYaAbierto,
+        setChatYaAbierto,
+        abrirChat,
     };
 
     return <PaginaContext.Provider value={valor}>{children}</PaginaContext.Provider>;

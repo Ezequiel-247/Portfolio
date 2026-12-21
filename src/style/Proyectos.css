@@ -207,6 +207,14 @@ body.light-mode .nota-tecnica {
   align-items: start;
 }
 
+/* Si la cantidad de proyectos es impar, la última card quedaría sola a la izquierda:
+   ocupa la fila completa y se centra con el mismo ancho que una columna. */
+.grid-secundaria-tres-columnas > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc((100% - 24px) / 2);
+}
+
 .card-grid-compacta {
   display: flex;
   flex-direction: column;
@@ -470,6 +478,19 @@ body.light-mode .btn-repo {
   height: 14px;
 }
 
+/* Ícono de Material Symbols dentro de un botón (ej. "Interactuá con el chat") */
+.material-symbols-outlined.tech-icon-cta {
+  width: auto;
+  height: auto;
+  font-size: 16px;
+}
+
+/* Los <button> no heredan la tipografía como los <a>: se la pasamos explícitamente */
+button.btn-action {
+  font-family: inherit;
+  cursor: pointer;
+}
+
 /* ── HINT SWIPE ────────────────────────────────────────────── */
 .carousel-hint {
   display: none;
@@ -527,8 +548,10 @@ body.light-mode .btn-repo {
     -webkit-overflow-scrolling: touch !important;
     touch-action: pan-x pan-y !important;
     gap: 16px !important;
-    padding: 8px 24px 24px 24px !important;
-    margin: 0 -24px !important;
+    /* Sin padding lateral ni margen negativo: el carrusel mide lo mismo que la sección
+       y todo lo que queda fuera de su caja se recorta, así no se asoma la card siguiente. */
+    padding: 8px 0 24px 0 !important;
+    margin: 0 !important;
     scrollbar-width: none !important;
     cursor: grab;
   }
@@ -543,9 +566,13 @@ body.light-mode .btn-repo {
 
   .contenedor-mobile-carrusel .card-proyecto {
     scroll-snap-align: start !important;
-    flex: 0 0 calc(100vw - 48px) !important;
-    width: calc(100vw - 48px) !important;
-    min-width: calc(100vw - 48px) !important;
+    /* Obliga a frenar en cada card: un deslizamiento fuerte pasa una sola, no varias */
+    scroll-snap-stop: always !important;
+    /* 100% del carrusel en vez de 100vw: 100vw incluye la barra de scroll vertical
+       y dejaba la card más ancha que lo visible (por eso se asomaba la siguiente). */
+    flex: 0 0 100% !important;
+    width: 100% !important;
+    min-width: 100% !important;
     max-width: none !important;
     display: flex !important;
     flex-direction: column !important;

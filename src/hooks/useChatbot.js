@@ -37,9 +37,11 @@ import {
  */
 export const useChatbot = ({ consultar = consultarAgente, iaConfigurada = tieneContenido(URL_AGENTE) } = {}) => {
     const { language, traducir, cambiarIdioma } = useLanguage();
-    const { definirTema, setFiltroProyectos, setCategoriaHabilidades, setCertificadoSeleccionado } = usePagina();
-    const [isOpen, setIsOpen] = useState(false);
-    const [hasOpened, setHasOpened] = useState(false);
+    const {
+        definirTema, setFiltroProyectos, setCategoriaHabilidades, setCertificadoSeleccionado,
+        // El estado de la ventana vive en PaginaContext para que otros componentes puedan abrirla
+        chatAbierto: isOpen, setChatAbierto: setIsOpen, chatYaAbierto: hasOpened, setChatYaAbierto: setHasOpened,
+    } = usePagina();
     // Muestra el indicador "escribiendo..." mientras el bot prepara la respuesta
     const [isTyping, setIsTyping] = useState(false);
     // Se apaga por el resto de la visita si la IA falla (sin cupo, caída, sin conexión...)

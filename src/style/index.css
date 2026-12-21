@@ -51,6 +51,7 @@ body.light-mode {
   --card-border:     rgba(74, 101, 78, 0.4); /* Borde salvia más marcado para enmarcar bien cada tarjeta */
   --card-shadow:     rgba(51, 77, 56, 0.3); /* Verde muy oscuro (#334d38) para la sombra, dando mucha profundidad */
   --accent-color:    #4a654e; /* Primary (Sage Green / Verde Salvia oscuro) */
+  --accent-contrast: #ffffff; /* Texto sobre el verde: 6.4:1 (el casi negro del modo oscuro daba 3.2:1) */
   --accent-glow:     rgba(74, 101, 78, 0.15);
   --accent-glow-md:  rgba(74, 101, 78, 0.25);
   --btn-bg:          rgba(139, 168, 142, 0.2);

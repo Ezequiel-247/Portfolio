@@ -6,6 +6,7 @@ import desarrolloAppImg from '../img/Desarrollo_App.webp';
 import pintorMarioImg from '../img/Landing-Mario.png';
 import scrapingAnalyticsImg from '../img/Resumen.png';
 import panelReservasImg from '../img/Panel de reservas.png';
+import asistenteIaImg from '../img/Asistente-IA.webp';
 
 // Íconos de tecnologías: antes se pedían a una CDN externa (jsdelivr/simpleicons) en cada
 // carga de página. Ahora viven en src/img/icons y Vite los empaqueta con el resto del sitio,
@@ -71,14 +72,17 @@ export const iconos = {
     "Axios": "http",
     "Cheerio": "data_object",
     "Django": "dns",
-    "React Query": "sync"
+    "React Query": "sync",
+    "Cloudflare Workers": "cloud_sync",
+    "Gemini API": "auto_awesome",
+    "Vitest": "task_alt"
 };
 
 // Claves de "iconos" que en realidad son nombres de Material Symbols, no imágenes.
 // Se usa para decidir <img> vs <span class="material-symbols-outlined"> sin depender
 // de que el valor "empiece con http" (ya no aplica: los logos ahora son imports locales).
 export const iconosMaterialSymbols = new Set([
-    "bolt", "cloud_sync", "hub", "security", "code", "auto_awesome", "cloud", "deployed_code", "database", "description", "http", "data_object", "dns", "sync"
+    "bolt", "cloud_sync", "hub", "security", "code", "auto_awesome", "cloud", "deployed_code", "database", "description", "http", "data_object", "dns", "sync", "task_alt"
 ]);
 
 export const habilidadesNiveles = {
@@ -492,6 +496,25 @@ export const listaProyectos = {
             demo: "https://turnos-demo.onrender.com/"
         },
         {
+            titulo: "Sistema de Acompañamiento de Alumnos Universitarios",
+            tipo: "personal",
+            imagen: desarrolloAppImg,
+            descripcion:
+                "Proyecto integrador final para la materia Desarrollo de Aplicaciones en la UNAHUR. " +
+                "Consiste en el diseño e implementación de una solución web Full Stack escalable, " +
+                "aplicando metodologías ágiles (Scrum) con gestión de tareas en Trello, control de " +
+                "versiones colaborativo en GitHub y buenas prácticas de arquitectura de software, " +
+                "con foco en un backend robusto y una interfaz intuitiva.\n\n" +
+                "Podés probar la demo con el usuario: student7@example.com / contraseña: password",
+            tecnologias: {
+                frontend: ["React", "TypeScript", "CSS", "Tailwind CSS"],
+                backend: ["JavaScript", "Node.js", "PostgreSQL", "Docker", "Git"],
+                herramientas: ["Trello", "Postman", "Supabase / Neon", "Swagger", "Render"]
+            },
+            repo: "https://github.com/Ezequiel-247/DessApp",
+            demo: "https://desapp-frontend.onrender.com/"
+        },
+        {
             titulo: "BebidasData — Scraping Analytics & Pipeline",
             tipo: "personal",
             imagen: scrapingAnalyticsImg,
@@ -511,23 +534,25 @@ export const listaProyectos = {
             demo: "https://scraping-analytics-1.onrender.com"
         },
         {
-            titulo: "Sistema de Acompañamiento de Alumnos Universitarios",
+            titulo: "Asistente virtual con IA — Gemini + Cloudflare Workers",
             tipo: "personal",
-            imagen: desarrolloAppImg,
+            imagen: asistenteIaImg,
             descripcion:
-                "Proyecto integrador final para la materia Desarrollo de Aplicaciones en la UNAHUR. " +
-                "Consiste en el diseño e implementación de una solución web Full Stack escalable, " +
-                "aplicando metodologías ágiles (Scrum) con gestión de tareas en Trello, control de " +
-                "versiones colaborativo en GitHub y buenas prácticas de arquitectura de software, " +
-                "con foco en un backend robusto y una interfaz intuitiva.\n\n" +
-                "Podés probar la demo con el usuario: student7@example.com / contraseña: password",
+                "Asistente virtual integrado en este mismo portfolio: responde preguntas sobre mi perfil, proyectos y estudios usando IA (Gemini), " +
+                "y puede hacer acciones en la página, como cambiar el tema o el idioma, filtrar proyectos, mostrar certificados o llevarte a una sección.\n\n" +
+                "• Backend serverless en Cloudflare Workers: la clave de la IA nunca llega al navegador, con CORS restringido por origen y límite de consultas por visitante.\n" +
+                "• Respuestas en formato JSON fijo: la IA solo puede pedir acciones de una lista permitida, validada en el Worker y otra vez en el frontend. No puede completar ni enviar el formulario de contacto.\n" +
+                "• Tres niveles de respaldo: modelo principal, modelo de respaldo si el primero está saturado y respuestas fijas si la IA no está disponible.\n" +
+                "• Conocimiento generado automáticamente desde los datos del portfolio, con un control que corta la generación si detecta datos de contacto privados.\n" +
+                "• Reglas del agente documentadas, tests con Vitest y un revisor de convenciones de código propio.\n\n" +
+                "Probalo ahora con el botón de abajo.",
             tecnologias: {
-                frontend: ["React", "TypeScript", "CSS", "Tailwind CSS"],
-                backend: ["JavaScript", "Node.js", "PostgreSQL", "Docker", "Git"],
-                herramientas: ["Trello", "Postman", "Supabase / Neon", "Swagger", "Render"]
+                frontend: ["React", "CSS"],
+                backend: ["JavaScript", "Cloudflare Workers", "Gemini API"],
+                herramientas: ["Vitest", "Git", "GitHub"]
             },
-            repo: "https://github.com/Ezequiel-247/DessApp",
-            demo: "https://desapp-frontend.onrender.com/"
+            // Sin repo público: el botón abre el chatbot de la página (ver Proyectos.jsx)
+            abrirChat: true
         },
         {
             titulo: "Plataforma de streaming — Full Stack",
@@ -632,6 +657,25 @@ export const listaProyectos = {
             demo: "https://turnos-demo.onrender.com/"
         },
         {
+            titulo: "University Student Support System",
+            tipo: "personal",
+            imagen: desarrolloAppImg,
+            descripcion:
+                "Final integrative project for the Application Development subject at UNAHUR. " +
+                "It consists of the design and implementation of a scalable Full Stack web solution, " +
+                "applying agile methodologies (Scrum) with task management in Trello, collaborative " +
+                "version control on GitHub, and software architecture best practices, focusing on a " +
+                "robust backend and an intuitive interface.\n\n" +
+                "You can try the demo with the user: student7@example.com / password: password",
+            tecnologias: {
+                frontend: ["React", "TypeScript", "CSS", "Tailwind CSS"],
+                backend: ["Node.js", "PostgreSQL", "Docker", "Git"],
+                herramientas: ["Trello", "Postman", "Supabase / Neon", "Swagger", "Render"]
+            },
+            repo: "https://github.com/Ezequiel-247/DessApp",
+            demo: "https://desapp-frontend.onrender.com/"
+        },
+        {
             titulo: "BebidasData — Scraping Analytics & Pipeline",
             tipo: "personal",
             imagen: scrapingAnalyticsImg,
@@ -651,23 +695,25 @@ export const listaProyectos = {
             demo: "https://scraping-analytics-1.onrender.com"
         },
         {
-            titulo: "University Student Support System",
+            titulo: "AI Virtual Assistant — Gemini + Cloudflare Workers",
             tipo: "personal",
-            imagen: desarrolloAppImg,
+            imagen: asistenteIaImg,
             descripcion:
-                "Final integrative project for the Application Development subject at UNAHUR. " +
-                "It consists of the design and implementation of a scalable Full Stack web solution, " +
-                "applying agile methodologies (Scrum) with task management in Trello, collaborative " +
-                "version control on GitHub, and software architecture best practices, focusing on a " +
-                "robust backend and an intuitive interface.\n\n" +
-                "You can try the demo with the user: usuario7 / password: password",
+                "Virtual assistant built into this very portfolio: it answers questions about my profile, projects and studies using AI (Gemini), " +
+                "and it can take actions on the page, such as switching the theme or language, filtering projects, showing certificates or taking you to a section.\n\n" +
+                "• Serverless backend on Cloudflare Workers: the AI key never reaches the browser, with origin-restricted CORS and a per-visitor request limit.\n" +
+                "• Fixed JSON response format: the AI can only request actions from an allowlist, validated in the Worker and again in the frontend. It cannot fill in or submit the contact form.\n" +
+                "• Three fallback levels: main model, backup model when the first one is overloaded, and preset answers when the AI is unavailable.\n" +
+                "• Knowledge generated automatically from the portfolio data, with a check that stops the build if it finds private contact details.\n" +
+                "• Documented agent rules, Vitest tests and a custom code-convention checker.\n\n" +
+                "Try it now with the button below.",
             tecnologias: {
-                frontend: ["React", "TypeScript", "CSS", "Tailwind CSS"],
-                backend: ["Node.js", "PostgreSQL", "Docker", "Git"],
-                herramientas: ["Trello", "Postman", "Supabase / Neon", "Swagger", "Render"]
+                frontend: ["React", "CSS"],
+                backend: ["JavaScript", "Cloudflare Workers", "Gemini API"],
+                herramientas: ["Vitest", "Git", "GitHub"]
             },
-            repo: "https://github.com/Ezequiel-247/DessApp",
-            demo: "https://desapp-frontend.onrender.com/"
+            // Sin repo público: el botón abre el chatbot de la página (ver Proyectos.jsx)
+            abrirChat: true
         },
         {
             titulo: "Streaming Platform — Full Stack",

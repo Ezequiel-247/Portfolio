@@ -51,6 +51,15 @@ describe('useChatbot sin IA (respuestas fijas)', () => {
         expect(result.current.messages[0].text).toMatch(/Hola/);
     });
 
+    it('se abre desde afuera con abrirChat (botón de la card del asistente)', () => {
+        const { result } = renderChatbot();
+
+        act(() => result.current.pagina.abrirChat());
+
+        expect(result.current.isOpen).toBe(true);
+        expect(result.current.hasOpened).toBe(true);
+    });
+
     it('expone 6 opciones de conversación en español', () => {
         const { result } = renderChatbot();
         expect(result.current.opciones).toHaveLength(6);

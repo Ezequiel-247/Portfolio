@@ -4,6 +4,7 @@ import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContactForm } from '../hooks/useContactForm.js';
+import { useEscalaCaptcha } from '../hooks/useEscalaCaptcha.js';
 import { redes } from '../data/sobreMi';
 import DescargarCV from './DescargarCV';
 
@@ -14,6 +15,7 @@ const Contactame = () =>{
 
     // Consumimos la lógica desde nuestro Custom Hook
     const { estado, handleSubmit } = useContactForm();
+    const { contenedorRef: contenedorCaptchaRef, estiloContenedor, estiloCaptcha } = useEscalaCaptcha();
 
     // Renderizamos el widget a mano en vez de confiar en el escaneo automático de Google:
     // ese escaneo corre una sola vez apenas carga el script, y si el div todavía no está
@@ -138,7 +140,10 @@ const Contactame = () =>{
                     </div>
 
                     {/* Verificación Anti-Robot: Google reCAPTCHA (validado por Formspree del lado del servidor) */}
-                    <div ref={recaptchaRef}></div>
+                    {/* El widget mide 304px fijos: en pantallas angostas se escala para no desbordarse */}
+                    <div ref={contenedorCaptchaRef} style={estiloContenedor}>
+                        <div ref={recaptchaRef} style={estiloCaptcha}></div>
+                    </div>
 
                     {estado.error && <p className="mensaje-error">{estado.error}</p>}
                     {estado.enviado && <p className="mensaje-exito">{traducir('contacto.enviado')}</p>}

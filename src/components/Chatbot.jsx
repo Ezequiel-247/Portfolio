@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import '../style/Chatbot.css';
 import { useChatbot } from '../hooks/useChatbot';
+import { useSeccionVisible } from '../hooks/useSeccionVisible';
 import { useLanguage } from '../context/LanguageContext';
 import { AGENTE } from '../agente/config';
 
@@ -22,6 +23,9 @@ const Chatbot = () => {
         puedeReintentarIA,
         reintentarIA
     } = useChatbot();
+    // En Contacto el globo de saludo taparía el botón "Enviar Mensaje" (sobre todo en celular)
+    const contactoVisible = useSeccionVisible('contacto');
+    const mostrarGlobo = !hasOpened && !contactoVisible;
     // Lo que el usuario está escribiendo en el campo de texto
     const [texto, setTexto] = useState('');
     // Panel de preguntas sugeridas, plegado una vez que empieza la conversación
@@ -93,7 +97,7 @@ const Chatbot = () => {
         <div className="chatbot-container" ref={containerRef}>
             {!isOpen ? (
                 <>
-                    {!hasOpened && (
+                    {mostrarGlobo && (
                         <div className="chatbot-tooltip">
                             {traducir('chatbot.saludoGlobo')}
                         </div>

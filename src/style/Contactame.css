@@ -20,6 +20,12 @@ body.light-mode .contacto-seccion {
   gap: 48px;
 }
 
+/* Sin esto, una columna "1fr" no se achica por debajo de su contenido más ancho
+   y el formulario se desborda en pantallas angostas. */
+.contacto-container > * {
+  min-width: 0;
+}
+
 @media (min-width: 768px) {
   .contacto-container {
     grid-template-columns: 1fr 1fr;
@@ -270,8 +276,9 @@ body.light-mode .cv-modal-close {
   flex-direction: column;
   gap: 20px;
   background: var(--card-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  /* Sin backdrop-filter a propósito: Chrome recorta el iframe del reCAPTCHA (se veía solo
+     la esquina superior izquierda) cuando un contenedor tiene ese efecto. Detrás del
+     formulario el fondo es oscuro y liso, así que el desenfoque no se notaba igual. */
   border: 1px solid var(--card-border);
   padding: 36px;
   border-radius: 20px;

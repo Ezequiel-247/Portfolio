@@ -66,6 +66,7 @@ export const es = {
         codigo: 'Código',
         visitarWeb: 'Visitar Web',
         verDemo: 'Ver Demo',
+        interactuarChat: 'Interactuá con el chat',
         navegacionCarrusel: 'Navegación del carrusel de proyectos',
         irAlProyecto: 'Ir al proyecto {numero}',
     },

@@ -59,7 +59,9 @@ body.light-mode .habilidades-seccion {
 
 @media (min-width: 768px) {
   .tech-stack-grid {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Grid dinámico y fluido */
+    /* Grid dinámico y fluido. Mínimo de 220px para que las 3 categorías entren juntas
+       desde 768px: con 280px, en tablet Backend quedaba sola en una segunda fila. */
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   }
 }
 

@@ -10,7 +10,7 @@ import { useReveal } from '../hooks/useReveal';
 const Proyectos = () => {
     const [expandidos, setExpandidos] = useState({});
     // El filtro vive en el contexto de la página (el chatbot también puede cambiarlo)
-    const { filtroProyectos: filtroActivo, setFiltroProyectos: setFiltroActivo } = usePagina();
+    const { filtroProyectos: filtroActivo, setFiltroProyectos: setFiltroActivo, abrirChat } = usePagina();
     const [activeSlide, setActiveSlide] = useState(0);
     const { language, traducir } = useLanguage();
     // Las cards se revelan al entrar en pantalla; se vuelven a observar al filtrar o cambiar idioma
@@ -168,6 +168,13 @@ const Proyectos = () => {
                                 {traducir('proyectos.codigo')}
                                 <img src={githubIcon} alt="GitHub" className="tech-icon-cta" />
                             </a>
+                        )}
+                        {/* Card del asistente: en vez de demo externa, abre el chatbot de esta misma página */}
+                        {proyecto.abrirChat && (
+                            <button type="button" className="btn-action btn-demo" onClick={abrirChat}>
+                                {traducir('proyectos.interactuarChat')}
+                                <span className="material-symbols-outlined tech-icon-cta" aria-hidden="true">chat</span>
+                            </button>
                         )}
                         {proyecto.demo && (
                             <a
