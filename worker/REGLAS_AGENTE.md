@@ -70,7 +70,7 @@ Ejemplo:
 | `filtrar_habilidades` | "¿Qué sabe de Backend?" | Directa |
 | `mostrar_certificado` | "Mostrame sus certificados" | Ver regla de abajo |
 | `descargar_cv` | "Quiero su CV" | **Botón en el chat**, nunca descarga automática |
-| `mostrar_enlace` | "¿Cuál es su LinkedIn?", "¿Tiene video?" | **Botón en el chat** para abrir LinkedIn, GitHub o la demo, el repo o el video de un proyecto. Solo URLs que están en `src/data` |
+| `mostrar_enlace` | "¿Cuál es su LinkedIn?", "¿Tiene video?" | **Botón en el chat** para abrir LinkedIn, GitHub, Instagram o la demo, el repo o el video de un proyecto. Solo URLs que están en `src/data` |
 
 Valores permitidos (a confirmar al implementar):
 - temas: `claro`, `oscuro`;

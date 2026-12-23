@@ -5,6 +5,7 @@ export const es = {
     redes: {
         miLinkedin: 'Mi LinkedIn',
         miGithub: 'Mi GitHub',
+        miInstagram: 'Mi Instagram',
     },
 
     header: {
@@ -75,7 +76,6 @@ export const es = {
         titulo: 'Contáctame',
         texto: 'Puedes contactarme a través del siguiente formulario o mediante mis redes sociales:',
         notaSpam: '📩 Al enviar el formulario vas a recibir una respuesta automática confirmando tu mensaje. Si no la ves en tu bandeja de entrada, revisá spam o correo no deseado.',
-        enviarCorreo: 'Enviar un correo',
         nombre: 'Nombre',
         nombrePlaceholder: 'Tu nombre',
         emailPlaceholder: 'tu@email.com',
@@ -144,6 +144,7 @@ export const es = {
         enlaces: {
             linkedin: 'Ver LinkedIn',
             github: 'Ver GitHub',
+            instagram: 'Ver Instagram',
             demo: 'Ver demo',
             repo: 'Ver repositorio',
             video: 'Ver video',

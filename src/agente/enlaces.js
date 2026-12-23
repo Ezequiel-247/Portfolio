@@ -28,7 +28,7 @@ export function obtenerEnlacesDelProyecto(proyecto) {
  * Propósito: crear la lista de enlaces permitidos para mostrar_enlace.
  * Precondiciones: ninguna.
  * Parámetros:
- *   - redes: { linkedin, github } de src/data/sobreMi.js.
+ *   - redes: { linkedin, github, instagram } de src/data/sobreMi.js.
  *   - proyectos: proyectos del idioma actual (src/data/proyectos.js).
  * Retorna: { [url]: clave del texto del botón }.
  * Subtarea reutilizada en: useChatbot (controles de las acciones).

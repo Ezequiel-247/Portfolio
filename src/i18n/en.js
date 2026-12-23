@@ -5,6 +5,7 @@ export const en = {
     redes: {
         miLinkedin: 'My LinkedIn',
         miGithub: 'My GitHub',
+        miInstagram: 'My Instagram',
     },
 
     header: {
@@ -75,7 +76,6 @@ export const en = {
         titulo: 'Contact Me',
         texto: 'You can contact me through the following form or via my social networks:',
         notaSpam: "📩 After submitting the form you'll get an automatic reply confirming your message. If you don't see it in your inbox, check your spam/junk folder.",
-        enviarCorreo: 'Send an email',
         nombre: 'Name',
         nombrePlaceholder: 'Your name',
         emailPlaceholder: 'your@email.com',
@@ -144,6 +144,7 @@ export const en = {
         enlaces: {
             linkedin: 'See LinkedIn',
             github: 'See GitHub',
+            instagram: 'See Instagram',
             demo: 'See demo',
             repo: 'See repository',
             video: 'See video',

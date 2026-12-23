@@ -73,12 +73,12 @@ export function formatearEstudio(estudio) {
  * Propósito: listar las redes públicas de Ezequiel para el contexto.
  * Precondiciones: ninguna (si no hay redes, devuelve una lista vacía).
  * Parámetros:
- *   - redes: { linkedin, github } o undefined.
+ *   - redes: { linkedin, github, instagram } o undefined.
  * Retorna: líneas "- LinkedIn: url".
  * Subtarea reutilizada en: construirContextoPortfolio.
  */
 export function formatearRedes(redes) {
-    const nombres = { linkedin: 'LinkedIn', github: 'GitHub' };
+    const nombres = { linkedin: 'LinkedIn', github: 'GitHub', instagram: 'Instagram' };
     const lineas = Object.entries(redes ?? {}).map(([red, url]) => `- ${nombres[red] ?? red}: ${url}`);
     return lineas;
 }

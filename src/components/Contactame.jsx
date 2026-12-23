@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import '../style/Contactame.css';
 import linkedinIcon from '../img/linkedin.svg';
 import githubIcon from '../img/github.svg';
+import instagramIcon from '../img/instagram.svg';
 import { useLanguage } from '../context/LanguageContext.jsx';
 import { useContactForm } from '../hooks/useContactForm.js';
 import { useEscalaCaptcha } from '../hooks/useEscalaCaptcha.js';
@@ -100,13 +101,8 @@ const Contactame = () =>{
                         <a href={redes.github} target="_blank" rel="noopener noreferrer">
                             <img className='icono' src={githubIcon} alt="GitHub" title={traducir('redes.miGithub')}/>
                         </a>
-                        <a
-                            className="correo-contacto"
-                            href="mailto:ezeortiz267@gmail.com"
-                            title={traducir('contacto.enviarCorreo')}
-                        >
-                            <span className="material-symbols-outlined" aria-hidden="true">mail</span>
-                            <span>ezeortiz267@gmail.com</span>
+                        <a href={redes.instagram} target="_blank" rel="noopener noreferrer">
+                            <img className='icono' src={instagramIcon} alt="Instagram" title={traducir('redes.miInstagram')}/>
                         </a>
                     </div>
                     <div className="contacto-cv">
@@ -164,6 +160,7 @@ const Contactame = () =>{
                     <a href="#proyectos">{traducir('contacto.pieProyectos')}</a>
                     <a href={redes.github} target="_blank" rel="noopener noreferrer">GitHub</a>
                     <a href={redes.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href={redes.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
                 </nav>
             </div>
         </footer>

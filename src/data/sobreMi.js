@@ -26,4 +26,5 @@ export const textoSobreMi = {
 export const redes = {
     linkedin: 'https://www.linkedin.com/in/eduardo-ezequiel-ortiz-7815a526b',
     github: 'https://github.com/Ezequiel-247',
+    instagram: 'https://www.instagram.com/ezequiel_developer/',
 };
